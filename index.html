@@ -2434,9 +2434,22 @@ function rideCard(s){const hl=view.name==='home'&&view.hw&&s.start>=view.hw&&s.s
  <div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h2>${esc(s.name)}</h2><div class="mut hdate" style="font-size:13px;margin-top:2px">${esc(DAY.format(s.start))} · ${HOUR.format(s.start)}</div></div><span class="pill"><i class="dot" style="background:#FF8A1A"></i>Vélo · JeRIDE</span></div>
  <div class="meta"><div><div class="l">Durée</div><div class="v">${fmtDur(s.duration)}</div></div><div><div class="l">Distance</div><div class="v">${(s.dist/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})} km</div></div><div><div class="l">${s.pAvg?'Puissance':'Calories'}</div><div class="v">${s.pAvg?Math.round(s.pAvg)+' W':s.kcal+' kcal'}</div></div></div></button>`}
 
+/* « Par muscle » : chaque programme rangé sous un muscle (d'après son nom, sinon ses exercices) */
+const MUS_G=[['Bras',/bras|biceps|triceps|avant-bras/i],['Dos',/dos|traction|lombaire|dorsa/i],['Pectoraux',/pec|pompe/i],['Épaules',/[ée]paule|deltoï/i],['Jambes & fessiers',/jambe|fessier|cuisse|squat|mollet|ischio|quadri/i],['Abdos & gainage',/abdo|gainage|core/i]];
+function musGrp(p){
+ const n=p.name||p.n||'';for(let i=0;i<MUS_G.length;i++)if(MUS_G[i][1].test(n))return MUS_G[i][0];
+ const cnt={};(p.days||[]).forEach(d=>d.items.forEach(i=>{let g=exCls(ex(i.exId))[0];if(g==='Épaules & trapèzes')g='Épaules';else if(g==='Mollets')g='Jambes & fessiers';cnt[g]=(cnt[g]||0)+1}));
+ let best='Autres',b=0;Object.keys(cnt).forEach(g=>{if(cnt[g]>b&&MUS_G.some(x=>x[0]===g)){b=cnt[g];best=g}});return best}
+function musView(list){
+ const T=TEMPO.filter(p=>(p.cat||'abdo')==='muscle'),all=T.map(p=>({g:musGrp(p),h:tempoCard(p)})).concat(list.map(p=>({g:musGrp(p),h:progCard(p)})));
+ const G=MUS_G.map(x=>x[0]).concat(['Autres']).filter(g=>all.some(x=>x.g===g)),m=G.indexOf(view.mus)>=0?view.mus:'all';
+ return `<div class="top" style="justify-content:flex-start;gap:14px"><button class="btn backb" data-a="cat" data-v="all">${ic('back')}Retour</button><h1>Par muscle</h1></div>
+ <div class="chips wrap" style="margin-top:14px"><button class="chip ${m==='all'?'on':''}" data-a="musF" data-v="all">Tous les muscles</button>${G.map(g=>`<button class="chip ${m===g?'on':''}" data-a="musF" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+ ${G.filter(g=>m==='all'||m===g).map(g=>`<div class="sec"><div class="hd"><h2 style="text-transform:uppercase;letter-spacing:.04em">${esc(g)}</h2></div><div class="grid">${all.filter(x=>x.g===g).map(x=>x.h).join('')}</div></div>`).join('')||`<div class="card empty" style="margin-top:16px"><p>Aucun programme par muscle.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`}`}
 VIEWS.programs=()=>{
  const f=view.cat||'all';
  const list=S.programs.filter(p=>f==='all'||p.cat===f);
+ if(f==='muscle')return musView(list);
  return `<div class="top" style="justify-content:flex-start;gap:14px"><h1>Programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button><button class="btn sm" data-a="tab" data-v="anatomie">🫀 Anatomie</button></div>
  ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
  <div class="grid sec" style="margin-top:16px">${f==='all'?quickCard():''}${f==='all'||f==='lafay'?lafCard():''}${f==='gomuscu'?gmCard():''}${TEMPO.filter(p=>f==='all'||f==='tempo'||f===(p.cat||'abdo')).map(tempoCard).join('')}${list.map(progCard).join('')||(f==='lafay'?'':`<div class="card empty"><p>Aucun programme dans cette catégorie.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`)}</div>`;
@@ -3423,7 +3436,8 @@ const A={
  cLoad:()=>{if(view.name==='cview'){delete PROF[view.uid];render()}else commLoad()},
  pubTog:()=>{const on=LS.get('jefit.pub',true)!==false;LS.set('jefit.pub',!on);COMM=null;sbQueue();render();toast(on?'Ton profil est masqué de la communauté':'Ton profil est visible dans la communauté')},
  back:()=>{const b=backStack.pop();b?(view=b,render(),scrollTo(0,0)):go('progress')},
- cat:el=>{view.cat=el.dataset.v;render()},
+ cat:el=>{view.cat=el.dataset.v;view.mus='all';render();scrollTo(0,0)},
+ musF:el=>{view.mus=el.dataset.v;render()},
  close:()=>closeSheet(),
  confirmOk:()=>{const f=pendingConfirm;pendingConfirm=null;closeSheet();f&&f()},
  openProgram:el=>go('program',{pid:el.dataset.p}),
