@@ -2359,19 +2359,24 @@ function perRange(p,o){
  return {p,o,a,b,label,per,bk};
 }
 const curPer=()=>perRange(view.rp||'w',view.ro||0);
-/* Rappel : muscle le moins travaillé de la semaine en cours (à égalité : celui travaillé il y a le plus longtemps) */
+/* Proposition : le groupe musculaire travaillé il y a le plus longtemps, avec la séance où il l'a été en dernier
+   (un appui ouvre cette séance, « Refaire » la relance). */
 const RART={Pecs:'les pecs',Dos:'le dos',Épaules:'les épaules',Biceps:'les biceps',Triceps:'les triceps',Jambes:'les jambes',Abdos:'les abdos'};
 function leastMuscle(){
  if(!S.sessions.length)return null;
- const ws=weekStart(Date.now()),c={},last={};RAX.forEach(a=>{c[a]=0;last[a]=0});
- S.sessions.forEach(s=>s.items.forEach(i=>{const a=radarAxis(ex(i.exId));if(!a)return;if(s.start>last[a])last[a]=s.start;if(s.start>=ws)c[a]+=i.sets.filter(x=>!x.w).length}));
- const ok=RAX.filter(a=>!RAV[a].some(m=>(S.avoid||[]).includes(m)));if(!ok.length)return null;
- const a=ok.sort((x,y)=>c[x]-c[y]||last[x]-last[y])[0];return {a,n:c[a],last:last[a]};
+ const ws=weekStart(Date.now()),c={},last={},sid={};RAX.forEach(a=>{c[a]=0;last[a]=0;sid[a]=null});
+ S.sessions.forEach(s=>(s.items||[]).forEach(i=>{const a=radarAxis(ex(i.exId));if(!a)return;const n=(i.sets||[]).filter(x=>!x.w).length;if(!n)return;
+  if(s.start>last[a]){last[a]=s.start;sid[a]=s.id}if(s.start>=ws)c[a]+=n}));
+ const ok=RAX.filter(a=>last[a]&&!RAV[a].some(m=>(S.avoid||[]).includes(m)));if(!ok.length)return null;
+ const a=ok.sort((x,y)=>last[x]-last[y]||c[x]-c[y])[0];
+ const s=S.sessions.find(x=>x.id===sid[a]);if(!s)return null;
+ return {a,n:c[a],last:last[a],s};
 }
 function leastCard(){
  const L=leastMuscle(),today=new Date().toDateString();if(!L||LS.get('jefit.leastHide','')===today+L.a)return '';
- const when=L.last?` (dernière fois : ${DSHORT.format(L.last)})`:'';
- return `<div class="card sec gold" style="display:flex;align-items:center;gap:12px"><span style="font-size:26px;flex:none">💡</span><div style="flex:1;min-width:0"><b>Pense à travailler ${RART[L.a]} !</b><div class="mut" style="font-size:13px;margin-top:2px">C’est le muscle le moins sollicité cette semaine : ${L.n} série${L.n>1?'s':''}${when}.</div></div><button class="ib" data-a="leastHide" data-v="${esc(L.a)}" aria-label="Masquer pour aujourd’hui">${ic('cross')}</button></div>`;
+ const d=Math.round((weekStart(Date.now())-weekStart(L.last))/(7*864e5));
+ const ago=d<=0?'cette semaine':d===1?'la semaine dernière':`il y a ${d} semaines`;
+ return `<div class="card sec gold" style="display:flex;align-items:center;gap:10px"><button data-a="openSession" data-s="${esc(L.s.id)}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer"><span style="font-size:26px;flex:none">💡</span><span style="flex:1;min-width:0;display:block"><b>À travailler : ${RART[L.a]}</b><span class="mut" style="display:block;font-size:13px;margin-top:2px">Groupe travaillé il y a le plus longtemps (${ago}, le ${esc(DSHORT.format(L.last))}). Touche pour rouvrir « ${esc(L.s.name)} ».</span></span></button><button class="btn sm" style="flex:none" data-a="redo" data-s="${esc(L.s.id)}">${ic('play')}Refaire</button><button class="ib" style="flex:none" data-a="leastHide" data-v="${esc(L.a)}" aria-label="Masquer pour aujourd’hui">${ic('cross')}</button></div>`;
 }
 VIEWS.home=()=>{
  const now=Date.now();
@@ -4044,7 +4049,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V6.6',APP_BUILD='21/11/2026 à 11:59'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V6.7',APP_BUILD='23/11/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
@@ -4710,6 +4715,15 @@ h3{font-size:18px}
 .prev-map .leaflet-container{height:100%;background:var(--panel2)}
 .leaflet-control-attribution{font-size:10px!important}
 .ritem .sbtn{flex:none}
+/* iOS 12 (Safari 12) : dans la fenêtre « Quelle séance ? », les éléments d'une boîte flex en colonne
+   à hauteur limitée se faisaient écraser (carte d'aperçu, listes, filtres) au lieu de défiler,
+   et les mini-profils SVG élargissaient les lignes au-delà de l'écran. */
+.mbox{-webkit-overflow-scrolling:touch}
+.mbox>*,#chLib>*,#chProg>*,#chPrev>*,.rlist>*{-webkit-flex-shrink:0;flex-shrink:0}
+.ritem .go2{min-width:0;overflow:hidden}
+.ritem .go2 svg,#chPrev>svg{max-width:100%}
+#chPrev .prev-map{min-height:300px}
+#chPrev .steps{min-height:0}
 </style>
 <style>/* required styles */
 
