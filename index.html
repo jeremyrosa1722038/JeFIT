@@ -2221,6 +2221,14 @@ function seedPrograms(){
     return [[C,3,5],[B,1,8],[C,3,5],[B,1,10],[C,3,5],[B,1,12],[C,1,'60'],[P2,3,5],[B,2,8],[P2,3,5],[C,4,5],[P2,3,5],[B,2,10],[P2,1,'90'],[Q,1,10],
      [C,5,5],[B,2,12],[Q,1,12],[P2,4,5],[C,5,5],[Q,1,'90'],[L,3,5],[B,3,8],[Q,3,5],[C,1,25],[L,3,5],[U,2,5],[P2,5,5],[U,3,5],[Q,4,5]]
      .map(([e,s,r],i)=>day('Jour '+(i+1),[it(e,s,typeof r==='string'?{rest:60,note:r+' s en continu de chaque côté (sans compter)'}:{reps:r,rest:60,note:'Chaque côté'})]))})()),
+  /* ----- V7.1 : programme kettlebell 5 jours, une séance différente chaque jour (conçu pour JeFIT) ----- */
+  P('p-kb-5j','kb','Kettlebell 5 jours · Complet','Une séance différente chaque jour : jambes, haut du corps, puissance, gainage, puis un circuit full body. Environ 45 min. Semaines 1-2 : apprends les gestes, charge légère. Semaines 3-4 : +2 répétitions par série. Semaine 5 : prends un kettlebell plus lourd et reviens aux répétitions de départ.',[
+   day('J1 · Jambes & fessiers',[it('x-goblet-squat-kettlebell',4,{reps:10,rest:90}),it('kbdeadlift',4,{reps:10,rest:90}),it('goblunge',3,{reps:10,rest:75,note:'Chaque jambe'}),it('kbsldl',3,{reps:8,rest:75,note:'Chaque jambe · dos bien droit'}),it('x-squat-sumo-kettlebell',3,{reps:12,rest:60}),it('kbcossack',2,{reps:8,rest:60,note:'Chaque côté · amplitude avant la charge'})]),
+   day('J2 · Haut du corps',[it('x-developpe-epaules-kettlebell',4,{reps:8,rest:90,note:'Chaque bras'}),it('kbrow',4,{reps:10,rest:90}),it('kbpress',3,{reps:10,rest:75}),it('x-rowing-gorille-kettlebell',3,{reps:10,rest:75,note:'Chaque bras'}),it('kbdefpush',3,{reps:12,rest:60,note:'Mains sur les kettlebells · le maximum si moins de 12'}),it('kbtricep',3,{reps:12,rest:60}),it('x-curl-kettlebell',3,{reps:12,rest:60})]),
+   day('J3 · Puissance & cardio',[it('kbswing',5,{reps:15,rest:60,note:'Hanches qui poussent, bras relâchés'}),it('x-epaule-kettlebell',4,{reps:8,rest:60,note:'Chaque bras'}),it('x-arrache-kettlebell',4,{reps:6,rest:75,note:'Chaque bras'}),it('x-thruster-kettlebell',3,{reps:10,rest:75}),it('kbburpeejump',3,{reps:10,rest:60}),it('farmers',3,{dist:40,rest:60,note:'Un kettlebell dans chaque main, épaules basses'})]),
+   day('J4 · Abdos, gainage & mobilité',[it('x-releve-turc-kettlebell',3,{reps:3,rest:75,note:'Chaque côté · lentement, les yeux sur la cloche'}),it('x-halo-kettlebell',3,{reps:10,rest:45,note:'5 dans chaque sens'}),it('kbwindmill',3,{reps:5,rest:60,note:'Chaque côté'}),it('kbrussian',3,{reps:20,rest:45}),it('kbsideplank',3,{time:30,rest:45,note:'Chaque côté'}),it('kblegraise',3,{reps:12,rest:45}),it('kbfig8',3,{reps:12,rest:45})]),
+   day('J5 · Circuit full body',[{...it('kbcleansqpress',4,{reps:6,rest:0,note:'Circuit : enchaîne les 6 exercices, 4 tours · chaque côté'}),ss:'kb5c'},{...it('kbrenegade',4,{reps:8,rest:0,note:'Chaque côté'}),ss:'kb5c'},{...it('kbswing1',4,{reps:10,rest:0,note:'Chaque bras'}),ss:'kb5c'},{...it('kblungepass',4,{reps:8,rest:0,note:'Chaque jambe'}),ss:'kb5c'},{...it('x-around-the-world-kettlebell',4,{reps:10,rest:0,note:'5 dans chaque sens'}),ss:'kb5c'},{...it('kbsumohp',4,{reps:12,rest:120,note:'Fin du tour : 2 min de repos'}),ss:'kb5c'}]),
+  ]),
  ];
 }
 /* Programmes go-muscu.com. Repères : r = répétitions (fourchette), s = séries, p = repos en secondes. 5 à 10 min d'échauffement avant chaque séance. */
@@ -2264,6 +2272,7 @@ if(S.seedV<8){seedPrograms().forEach(p=>{if(!S.programs.some(x=>x.id===p.id))S.p
 if(S.seedV<9){seedPrograms().forEach(p=>{if(!S.programs.some(x=>x.id===p.id))S.programs.push(p)});S.seedV=9;S.cfgAt=Date.now();} /* + programmes go-muscu.com */
 if(S.seedV<10){const n=seedPrograms().find(p=>p.id==='p-gm-ppl'),k=S.programs.findIndex(p=>p.id==='p-gm-ppl'&&p.builtin);if(n&&k>=0)S.programs[k]=n;S.seedV=10;S.cfgAt=Date.now();} /* PPL J4 : rappels ajoutés */
 if(S.seedV<11){seedPrograms().forEach(p=>{if(!S.programs.some(x=>x.id===p.id))S.programs.push(p)});S.seedV=12;S.cfgAt=Date.now();} /* + programmes kettlebell (30 jours, full body, avancé, défi épaulé) */
+if(S.seedV<13){seedPrograms().forEach(p=>{if(!S.programs.some(x=>x.id===p.id))S.programs.push(p)});S.seedV=13;S.cfgAt=Date.now();} /* + Kettlebell 5 jours · Complet */
 S.lafay=S.lafay||{lvl:1,since:Date.now(),v:{},chk:{},cap:{},n1:null,hist:[]};
 S.deleted=S.deleted||[];S.custom=S.custom||[];
 let W=LS.get(AKEY,null);
@@ -3213,7 +3222,7 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 
 /* ---------- Séance : logique ---------- */
 function mkItem(exId,src){const e=ex(exId);const n=(src&&src.sets)||3;const sets=[];for(let i=0;i<n;i++)sets.push({kg:null,reps:null,time:null,dist:null,done:false,w:false});
- return {id:uid(),exId,rest:nz(src&&src.rest,e.t==='time'?60:90),note:(src&&src.note)||'',target:src?{reps:src.reps,kg:src.kg,time:src.time,dist:src.dist}:{},sets}}
+ return {id:uid(),exId,rest:nz(src&&src.rest,e.t==='time'?60:90),note:(src&&src.note)||'',target:src?{reps:src.reps,kg:src.kg,time:src.time,dist:src.dist}:{},sets,ss:(src&&src.ss)||null}}
 function startWorkout(w){
  try{const p=w.programId&&S.programs.find(x=>x.id===w.programId),d=p&&p.days.find(x=>x.id===w.dayId);if(d&&hasWarm(d)&&w.warm==null)w.warm=DUR.warm}catch(e){} /* échauffement compté dans la durée prévue */
  const doIt=()=>{if(W)stopSession();W=w;saveW();wake();go('workout')};
@@ -4127,7 +4136,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.0',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.1',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
