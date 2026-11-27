@@ -2490,7 +2490,7 @@ VIEWS.programs=()=>{
  const f=view.cat||'all';
  const list=S.programs.filter(p=>f==='all'||p.cat===f);
  if(f==='muscle')return musView(list);
- return `<div class="top" style="justify-content:flex-start;gap:14px"><h1>Programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button><button class="btn sm" data-a="tab" data-v="anatomie">🫀 Anatomie</button></div>
+ return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><h1>Programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button><button class="btn sm" data-a="newEx">${ic('plus')}Créer un exercice</button><button class="btn sm" data-a="tab" data-v="anatomie">🫀 Anatomie</button></div>
  ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
  <div class="grid sec" style="margin-top:16px">${f==='all'?quickCard():''}${f==='all'||f==='lafay'?lafCard():''}${f==='gomuscu'?gmCard():''}${TEMPO.filter(p=>f==='all'||f==='tempo'||f===(p.cat||'abdo')).map(tempoCard).join('')}${list.map(progCard).join('')||(f==='lafay'?'':`<div class="card empty"><p>Aucun programme dans cette catégorie.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`)}</div>`;
 };
@@ -3158,7 +3158,7 @@ VIEWS.progress=()=>{
  <input class="search" id="pq" data-f="pq" value="${esc(view.q||'')}" placeholder="Rechercher un exercice (ex. développé couché)">
  <div class="sec"><div class="hd"><h2>Vos exercices</h2><span class="mut" style="font-size:13px">${doneL.length} suivi(s)</span></div>
  ${doneL.length?`<div class="grid">${doneL.map(e=>{const u=used.get(e.id),en=entries(e.id),m=METRICS[e.t][0],v=en.length?Math.max(...en.map(x=>nz(m[2](x.sets),0))):null;return `<button class="card exrow" style="text-align:left" data-a="exInfo" data-e="${e.id}">${picto(e.id,'lg')}<div style="min-width:0;flex:1"><div class="nm">${esc(e.n)}</div><div class="sub">${u.n} séance(s) · dernière le ${DSHORT.format(u.last)}</div></div><div style="text-align:right"><div class="mut" style="font-size:11px">${m[1]}</div><div style="font:800 18px var(--f-disp)">${fmtM(m[4]?Math.min(...en.map(x=>m[2](x.sets)).filter(x=>x!=null)):v,m[3])}</div></div></button>`}).join('')}</div>`:`<div class="card empty"><p>Les courbes apparaissent dès votre première séance terminée.</p></div>`}</div>
- <div class="sec"><div class="hd"><h2>Bibliothèque <span class="mut" style="font-size:14px;font-weight:600">${rest.length} exercices</span></h2><button class="btn sm" data-a="newEx">${ic('plus')}Créer</button></div>
+ <div class="sec"><div class="hd"><h2>Bibliothèque <span class="mut" style="font-size:14px;font-weight:600">${rest.length} exercices</span></h2><button class="btn sm" data-a="newEx">${ic('plus')}Créer un exercice</button></div>
  ${grpChips(lg,lm,'libg',allEx())}
  <div class="libgrid">${exGrouped(rest,lg!=='all',e=>`<button class="card exrow" style="text-align:left;padding:12px" data-a="exInfo" data-e="${e.id}">${picto(e.id)}<div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="sub">${esc(clsTxt(e))}</div></div></button>`,view.lim||60,'libMore')}</div></div>`;
 };
@@ -3572,9 +3572,12 @@ const A={
  newEx:()=>openSheet(`<h2>Créer un exercice</h2><div class="form"><label>Nom<input id="ne-n" placeholder="Ex. Tirage menton"></label><label>Groupe musculaire<select id="ne-m">${Object.entries(MUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Mesure<select id="ne-t">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</select></label><div><button class="btn blk" id="ne-lb" data-a="neLogo">Ajouter un logo à l’exercice ?</button><input type="hidden" id="ne-lg" value=""><div id="ne-lgp" style="display:none">${LOGO_POS.map(([p,t])=>`<div class="lgt">${t}</div><div class="lgg">${LOGO_ZON.map(([z,zn])=>`<button class="lgo" data-a="nePick" data-v="${p+z}" data-n="${esc(t+' · '+zn)}">${figC(p+z,[])}<small>${zn}</small></button>`).join('')}</div>`).join('')}</div></div><label>Ou un autre dessin<select id="ne-p"><option value="">Automatique (selon le muscle)</option>${Object.keys(POSES).filter(k=>k!=='stand'&&!POSES[k].blue).map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label></div>`,`<button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="neOk">Créer</button>`),
  neLogo:()=>{const p=$('#ne-lgp');if(!p)return;const on=p.style.display==='none';p.style.display=on?'':'none';if(on)try{p.scrollIntoView({block:'nearest'})}catch(e){}},
  nePick:el=>{const h=$('#ne-lg'),v=el.dataset.v,off=h.value===v;h.value=off?'':v;document.querySelectorAll('.lgo').forEach(b=>b.classList.toggle('on',!off&&b===el));$('#ne-lb').textContent=off?'Ajouter un logo à l’exercice ?':'Logo choisi : '+el.dataset.n},
- neOk:()=>{const n=$('#ne-n').value.trim();if(!n){$('#ne-n').focus();return}const m=$('#ne-m').value;const e={id:'c-'+uid(),n,m:[m],t:$('#ne-t').value,pose:$('#ne-lg').value||$('#ne-p').value||POSE_BY_MUS[m],custom:true};S.custom.push(e);touchCfg();
+ neOk:()=>{const n=$('#ne-n').value.trim();if(!n){$('#ne-n').focus();return}
+  /* Pas de doublon : un exercice du même nom existe déjà dans la base */
+  const dup=allEx().find(x=>nrm(x.n)===nrm(n));if(dup){toast('« '+dup.n+' » existe déjà dans la bibliothèque');$('#ne-n').focus();return}
+  const m=$('#ne-m').value;const e={id:'c-'+uid(),n,m:[m],t:$('#ne-t').value,pose:$('#ne-lg').value||$('#ne-p').value||POSE_BY_MUS[m],custom:true};S.custom.push(e);touchCfg();
   if(view.name==='workout'&&W){W.items.push(mkItem(e.id));saveW()}else if(view.name==='dayedit'){curDay().items.push(it(e.id,3,{reps:10}));touchCfg()}
-  closeSheet();render();toast('Exercice créé')},
+  const inUse=(view.name==='workout'&&W)||view.name==='dayedit';closeSheet();render();toast(inUse?'Exercice créé':'Exercice ajouté à ta bibliothèque')},
  delEx:el=>{confirmSheet('Supprimer cet exercice ?','Il disparaît de la bibliothèque. Les séances passées gardent leurs données.','Supprimer',()=>{S.custom=S.custom.filter(e=>e.id!==el.dataset.e);touchCfg();go('progress')})},
  exInfo:el=>{backStack.push({...view});go('exercise',{eid:el.dataset.e})},
  metric:el=>{view.m=el.dataset.v;render()},
@@ -4124,7 +4127,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V6.9',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.0',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
