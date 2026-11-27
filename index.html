@@ -463,7 +463,13 @@ table.sets-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 #ov.on{opacity:1;pointer-events:auto}
 #sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:88vh;display:flex;flex-direction:column;background:var(--card);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .25s ease;padding:8px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 #sheet.on{transform:none}
-@media (min-width:820px){#sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(620px,92vw);max-height:84vh;border-radius:22px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:all .2s;padding:12px 22px 22px}#sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+/* La fenêtre suit la partie visible de l'écran (clavier ouvert compris) : --vvh/--vvt/--vvb sont posés par vvFit() */
+#sheet{max-height:calc(var(--vvh,100vh)*.88);bottom:var(--vvb,0px)}
+@media (min-width:820px){#sheet{left:50%;right:auto;bottom:auto;top:50%;top:calc(var(--vvt,0px) + var(--vvh,100vh)/2);width:min(620px,92vw);max-height:84vh;max-height:calc(var(--vvh,100vh)*.84);border-radius:22px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;padding:12px 22px 22px}#sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+/* iOS 12 (sans visualViewport) : clavier ouvert dans la fenêtre → on la cale en haut de l'écran, au-dessus du clavier */
+#sheet.kb{top:8px;top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;max-height:52vh;border-radius:22px}
+@media (min-width:820px){#sheet.kb,#sheet.kb.on{top:12px;transform:translate(-50%,0);max-height:44vh}}
+#sheet .sb>*{flex-shrink:0}
 #sheet .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
 #sheet .sb{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;flex:1;display:flex;flex-direction:column;gap:12px}
 #sheet .sf{display:flex;gap:10px;padding-top:12px}
@@ -3190,7 +3196,17 @@ function nice(x){const e=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/e;return 
 
 /* ---------- Feuille modale ---------- */
 function openSheet(html,foot=''){$('#sheet').innerHTML=`<div class="grab"></div><div class="sb">${html}</div>${foot?`<div class="sf">${foot}</div>`:''}`;$('#sheet').classList.add('on');$('#ov').classList.add('on');sheetOpen=true}
-function closeSheet(){$('#sheet').classList.remove('on');$('#ov').classList.remove('on');sheetOpen=false}
+function closeSheet(){$('#sheet').classList.remove('on','kb');$('#ov').classList.remove('on');sheetOpen=false}
+/* Hauteur réellement visible (barre Safari, clavier) pour que le haut de la fenêtre reste toujours à l'écran */
+function vvFit(){const s=document.documentElement.style,v=window.visualViewport;
+ if(v){s.setProperty('--vvh',v.height+'px');s.setProperty('--vvt',v.offsetTop+'px');s.setProperty('--vvb',Math.max(0,window.innerHeight-v.height-v.offsetTop)+'px')}
+ else s.setProperty('--vvh',window.innerHeight+'px')}
+if(window.visualViewport){visualViewport.addEventListener('resize',vvFit);visualViewport.addEventListener('scroll',vvFit)}
+window.addEventListener('resize',vvFit);vvFit();
+/* iOS 12 : pas de visualViewport, on repère l'ouverture du clavier par le champ touché */
+const kbField=t=>t&&t.closest&&t.closest('#sheet')&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!/^(checkbox|radio|hidden|range|button)$/.test(t.type)));
+document.addEventListener('focusin',e=>{if(!window.visualViewport&&kbField(e.target))$('#sheet').classList.add('kb')});
+document.addEventListener('focusout',()=>{if(window.visualViewport)return;setTimeout(()=>{if(!kbField(document.activeElement))$('#sheet').classList.remove('kb')},150)});
 let pendingConfirm=null;
 function confirmSheet(title,msg,ok,fn,danger=true,no='Annuler'){pendingConfirm=fn;openSheet(`<h2>${title}</h2>${msg?`<p class="mut" style="margin:0">${msg}</p>`:''}`,`<button class="btn" data-a="close">${no}</button><button class="btn ${danger?'pri':'pri'}" style="${danger?'background:var(--danger)':''}" data-a="confirmOk">${ok}</button>`)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -4108,7 +4124,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V6.8',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V6.9',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
