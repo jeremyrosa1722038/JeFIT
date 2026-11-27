@@ -152,6 +152,19 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 /* ---------- Pictos ---------- */
 .fig .b,.fig .hd{fill:var(--fig)} .fig .bf{fill:var(--fig2)} .fig .hl{fill:var(--hl);opacity:.22}
 .fig .m{fill:var(--mus);fill:url(#mgr)} .fig .mf{opacity:.6} .fig .mh{fill:#FFE38A;opacity:.5} .fig .mc{fill:var(--mus)}
+.fig.figb .m{fill:#3B82F6} .fig.figb .mh{fill:#BFDBFE}
+/* Choix du logo à la création d'un exercice */
+.lgt{font-weight:800;font-size:14px;margin:14px 0 6px}
+.lgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:8px;gap:8px}
+.lgo{display:flex;flex-direction:column;align-items:center;padding:8px 2px 6px;border-radius:14px;background:var(--soft);border:2px solid transparent;color:var(--fg)}
+.lgo .fig{width:58px;height:58px}
+.lgo small{font-weight:700;font-size:12px;margin-top:2px}
+.lgo.on{border-color:#3B82F6;background:rgba(59,130,246,.16)}
+@media (min-width:700px){.lgo .fig{width:76px;height:76px}.lgo small{font-size:13px}}
+/* Glisser vers la gauche pour supprimer une série ou un exercice */
+.swp{position:relative}
+.swp::after{content:attr(data-swl);position:absolute;top:0;bottom:0;left:100%;width:var(--sw,0px);background:#FF5A4E;background:var(--danger);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-radius:0 12px 12px 0}
+.swp.swfar::after{background:#D92D20}
 .fig .eq{stroke:var(--eq);stroke-width:3;fill:none;stroke-linecap:round}
 .fig .eqf{fill:var(--eq)} .fig .cb{stroke:var(--eq2);stroke-width:1.3;fill:none} .fig .pl{fill:var(--plate)} .fig .plr{fill:none;stroke:var(--card);stroke-width:1;opacity:.5} .fig .plh{fill:var(--card)}
 .fig .sh{fill:var(--fg);opacity:.08} .fig .fl{stroke:var(--line);stroke-width:2} .fig .ball{fill:var(--warm)}
@@ -726,10 +739,26 @@ const POSES={
  sideplank:{front:0,h:[18,71],s:[24,76],p:[56,83],e1:[24,90],w1:[36,90],e2:[26,63],w2:[28,50],k1:[71,87],f1:[86,90],eq:FL},
  vup:{h:[36,54],s:[40,62],p:[52,84],e1:[52,55],w1:[65,48],k1:[64,66],f1:[73,49],eq:FL},
  legfloor:{h:[18,82],s:[26,84],p:[52,86],e1:[34,88],w1:[44,88],k1:[53,67],f1:[54,47],eq:FL},
+ /* Logos à choisir pour un exercice créé : la zone travaillée est en bleu (hl = zone, blue = couleur bleue) */
+ lbBras:{blue:1,hl:['bras'],h:[43,30],s:[44,40],p:[44,66],e1:[46,54],w1:[57,47],k1:[63,66],f1:[64,90],k2:[61,68],f2:[61,90],eq:FL+bench(24,62,71),eqf:dbl(57,47)},
+ lbJambes:{blue:1,hl:['jambes'],h:[43,30],s:[44,40],p:[44,66],e1:[46,53],w1:[52,64],k1:[63,66],f1:[82,60],eq:FL+bench(24,62,71)},
+ lbEpaules:{blue:1,hl:['epaules'],h:[43,30],s:[44,40],p:[44,66],e1:[34,36],w1:[38,22],k1:[63,66],f1:[64,90],k2:[61,68],f2:[61,90],eq:FL+bench(24,62,71),eqf:dbl(38,21)},
+ lbAbdos:{blue:1,hl:['abdos'],h:[30,34],s:[34,43],p:[46,66],e1:[32,56],w1:[36,69],k1:[62,52],f1:[78,60],eq:FL+bench(24,62,71)},
+ ldBras:{blue:1,hl:['bras'],h:[50,14],s:[50,24],p:[50,50],e1:[52,38],w1:[63,29],e2:[48,37],w2:[48,50],k1:[50,70],f1:[50,90],k2:[48,70],f2:[47,90],eq:FL},
+ ldJambes:{blue:1,hl:['jambes'],h:[44,34],s:[48,42],p:[64,60],e1:[38,46],w1:[27,46],k1:[46,66],f1:[52,90],k2:[50,68],f2:[56,90],eq:FL},
+ ldEpaules:{blue:1,hl:['epaules'],front:1,h:[50,14],s:[50,24],p:[50,50],e1:[34,27],w1:[20,27],e2:[66,27],w2:[80,27],k1:[46,70],f1:[44,90],k2:[54,70],f2:[56,90],eq:FL},
+ ldAbdos:{blue:1,hl:['abdos'],h:[50,14],s:[50,24],p:[50,50],e1:[56,36],w1:[62,44],k1:[66,52],f1:[66,70],k2:[50,70],f2:[50,90],eq:FL},
+ lhBras:{blue:1,hl:['bras'],h:[50,14],s:[50,24],p:[50,50],e1:[52,38],w1:[63,29],e2:[48,37],w2:[48,50],k1:[50,70],f1:[50,90],k2:[48,70],f2:[47,90],eq:FL,eqf:dbl(63,29)+dbl(48,51)},
+ lhJambes:{blue:1,hl:['jambes'],h:[44,34],s:[48,42],p:[64,60],e1:[44,54],w1:[38,44],k1:[46,66],f1:[52,90],k2:[50,68],f2:[56,90],eq:FL,eqf:kb(38,40)},
+ lhEpaules:{blue:1,hl:['epaules'],h:[50,15],s:[50,25],p:[50,50],e1:[42,21],w1:[45,9],e2:[44,22],w2:[47,9],k1:[50,70],f1:[50,90],eq:FL,eqf:dbl(46,8)},
+ lhAbdos:{blue:1,hl:['abdos'],front:1,h:[45,15],s:[47,25],p:[50,50],e1:[37,38],w1:[34,51],e2:[62,20],w2:[50,10],k1:[45,70],f1:[43,90],k2:[55,70],f2:[57,90],eq:FL,eqf:kb(34,51)},
 };
+/* Grille de logos proposée à la création d'un exercice : 3 positions × 4 zones */
+const LOGO_POS=[['lb','Sur un banc'],['ld','Debout'],['lh','Debout avec haltère ou kettlebell']];
+const LOGO_ZON=[['Bras','Bras'],['Jambes','Jambes'],['Epaules','Épaules'],['Abdos','Abdos']];
 
 function fig(id,muscles){
- const P=POSES[id]||POSES.stand,M=new Set(muscles||[]);
+ const P=POSES[id]||POSES.stand,M=new Set(P.hl||muscles||[]);
  const f=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
  const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
  const cap=(a,b,r1,r2,c)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.01,nx=-dy/d,ny=dx/d;
@@ -754,7 +783,7 @@ function fig(id,muscles){
  o+=arm(sh1,P.e1,P.w1,false);
  if(M.has('epaules')){o+=`<circle cx="${sh1[0]}" cy="${sh1[1]}" r="4.4" class="m"/><circle cx="${sh1[0]-1}" cy="${sh1[1]-1.2}" r="1.6" class="mh"/>`;if(fr)o+=`<circle cx="${sh2[0]}" cy="${sh2[1]}" r="4.4" class="m"/><circle cx="${sh2[0]-1}" cy="${sh2[1]-1.2}" r="1.6" class="mh"/>`;}
  o+=P.eqf||'';
- return `<svg class="fig" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`;
+ return `<svg class="fig${P.blue?' figb':''}" viewBox="0 0 100 100" aria-hidden="true">${o}</svg>`;
 }
 /* Carte des muscles face / dos : les muscles travaillés en dégradé jaune → orange (demi-corps gauche, le droit est le miroir) */
 const BM={
@@ -3309,7 +3338,7 @@ let AC=null;function audio(){try{AC=AC||new (window.AudioContext||window.webkitA
 const SNDS={cloche:'Cloche',boxe:'Cloche de boxe',bip:'Bips',douce:'Douce',gong:'Gong',aucun:'Aucun son'};
 /* Son unique, toujours le même : 3 · 2 · 1 puis le son final « Douce » */
 const sndCfg=()=>({k:'douce',ask:false});
-function tone(f,t,dur,vol,type='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05);return o}
+function tone(f,t,dur,vol,type='sine'){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05);o._g=g;return o}
 const bell=(f,t,dur,vol)=>[1,2.01,2.76,4.07,5.4].map((m,i)=>tone(f*m,t,dur*(1-i*.15),vol/(1+i*1.4)));
 function sndPlay(k,final,t){try{audio();if(!AC)return [];t=t==null?AC.currentTime+.02:t;
  switch(k){
@@ -3328,7 +3357,9 @@ function prPop(name,val){prSound();try{navigator.vibrate&&navigator.vibrate([40,
  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1150);setTimeout(()=>d.remove(),1600)}
 /* Arrête tout : séance, chrono de repos et sons déjà programmés */
 function stopSession(){W=null;saveW();unwake();restCue();const r=$('#restbar');if(r)r.remove();const l=$('#livebar');if(l)l.remove()}
-function restCue(){cueNodes.forEach(o=>{try{o.stop()}catch(e){}});cueNodes=[];cueOn=false;
+/* Annule les sons déjà programmés. Sur iOS 12, stop() sans argument échoue en silence : on passe 0
+   et on débranche en plus le volume, sinon l'ancien décompte (ex. 1 min 30) sonne encore après le nouveau. */
+function restCue(){cueNodes.forEach(o=>{try{o.stop(0)}catch(e){}try{o._g&&o._g.disconnect()}catch(e){}try{o.disconnect()}catch(e){}});cueNodes=[];cueOn=false;
  if(!W||!W.rest)return;const k=sndCfg().k;if(k==='aucun')return;audio();if(!AC)return;
  if(AC.state!=='running'){AC.resume().then(()=>{if(AC.state==='running')restCue()}).catch(()=>{});return}
  const dt=(W.rest.end-Date.now())/1000;if(dt<=.05)return;
@@ -3359,6 +3390,29 @@ function tick(){
  if(W.rest){const left=Math.ceil((W.rest.end-Date.now())/1000);if(left<=0){W.rest=null;saveW();if(document.hidden)notif('Repos terminé ⏱','C’est reparti : série suivante ! 💪');if(!cueOn)sndPlay(sndCfg().k,true);cueOn=false;cueNodes=[];renderRest();if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}else{const r=$('[data-rest]');if(r)r.textContent=fmtT(left);const b=$('#restbar .bar');if(b)b.style.width=100*left/W.rest.total+'%'}}
 }
 setInterval(tick,500);
+/* ----- Séance : glisser vers la gauche une série (ou le haut d'un exercice) pour la supprimer -----
+   Un petit glissement laisse le bouton rouge « Supprimer » ouvert (on le touche pour confirmer),
+   un grand glissement (plus de la moitié) supprime directement. Gestes tactiles : marche aussi sur iOS 12. */
+let SW=null,swOpen=null;
+function swSet(el,dx,anim){el.style.transition=anim?'transform .2s':'none';el.style.transform=dx?'translateX('+dx+'px)':'';el.style.setProperty('--sw',(-dx)+'px')}
+function swReset(el){if(!el)return;swSet(el,0,true);setTimeout(()=>{el.classList.remove('swp','swfar');el.style.transition=''},220);if(swOpen&&swOpen.el===el)swOpen=null}
+function swTarget(t){if(!t||!t.closest||view.name!=='workout'||!W)return null;
+ const r=t.closest('.srow');if(r&&!r.classList.contains('h')){const b=r.querySelector('.sn');return b?{el:r,kind:'set',k:+b.dataset.k,j:+b.dataset.j}:null}
+ const h=t.closest('.exhead'),c=h&&h.closest('.excard');return c&&c.id?{el:c,kind:'ex',k:+c.id.slice(2)}:null}
+function swDo(s){swOpen=null;swSet(s.el,-s.el.offsetWidth-40,true);
+ setTimeout(()=>{if(!W)return;if(s.kind==='set'){const it=W.items[s.k];if(it&&it.sets[s.j]){it.sets.splice(s.j,1);saveW();render();toast('Série supprimée')}}
+  else if(W.items[s.k]){W.items.splice(s.k,1);ssClean();saveW();render();toast('Exercice retiré de la séance')}},200)}
+document.addEventListener('touchstart',e=>{SW=null;if(e.touches.length!==1)return;const t=e.touches[0];
+ if(swOpen){const o=swOpen,r=o.el.getBoundingClientRect();if(o.el.contains(e.target)&&t.clientX>r.right){SW={tap:o};return}swReset(o.el);return}
+ const s=swTarget(e.target);if(s)SW={s:s,x:t.clientX,y:t.clientY,dx:0,m:0}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!SW||SW.tap)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;
+ if(!SW.m){if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.3){SW.m=1;const el=SW.s.el;el.setAttribute('data-swl','Supprimer');el.classList.add('swp');const a=document.activeElement;if(a&&a.blur&&el.contains(a))a.blur()}else if(Math.abs(dy)>10||dx>10){SW=null;return}else return}
+ e.preventDefault();SW.dx=Math.min(0,dx);const el=SW.s.el;swSet(el,SW.dx,false);el.classList.toggle('swfar',-SW.dx>el.offsetWidth*.5)},{passive:false});
+document.addEventListener('touchend',e=>{if(!SW)return;const s=SW;SW=null;
+ if(s.tap){e.preventDefault();swDo(s.tap);return}
+ if(!s.m)return;const el=s.s.el,d=-s.dx;
+ if(d>el.offsetWidth*.5)swDo(s.s);else if(d>60){swSet(el,-100,true);el.classList.remove('swfar');swOpen=s.s}else swReset(el)});
+document.addEventListener('touchcancel',()=>{if(SW&&SW.s&&SW.m)swReset(SW.s.el);SW=null});
 function updWkStats(){const v=$('#wkvol');if(v)v.textContent=fmtN(volOf(W.items))+' kg';const s=$('#wksets');if(s)s.textContent=setsOf(W.items)}
 
 /* ---------- Muscles d'une séance (split / full body) et cardio ---------- */
@@ -3499,8 +3553,10 @@ const A={
   else if(PK.replace!=null){const i=W.items[PK.replace];i.exId=PK.sel[0];i.target={};i.sets.forEach(s=>{s.kg=s.reps=s.time=s.dist=null;s.done=false});saveW()}
   else{PK.sel.forEach(id=>W.items.push(mkItem(id)));saveW()}
   closeSheet();render();if(PK.mode==='wk'&&PK.replace==null){const el=$('#ex'+(W.items.length-1));el&&el.scrollIntoView({behavior:'smooth',block:'center'})}},
- newEx:()=>openSheet(`<h2>Créer un exercice</h2><div class="form"><label>Nom<input id="ne-n" placeholder="Ex. Tirage menton"></label><label>Groupe musculaire<select id="ne-m">${Object.entries(MUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Mesure<select id="ne-t">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</select></label><label>Illustration<select id="ne-p"><option value="">Automatique (selon le muscle)</option>${Object.keys(POSES).filter(k=>k!=='stand').map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label></div>`,`<button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="neOk">Créer</button>`),
- neOk:()=>{const n=$('#ne-n').value.trim();if(!n){$('#ne-n').focus();return}const m=$('#ne-m').value;const e={id:'c-'+uid(),n,m:[m],t:$('#ne-t').value,pose:$('#ne-p').value||POSE_BY_MUS[m],custom:true};S.custom.push(e);touchCfg();
+ newEx:()=>openSheet(`<h2>Créer un exercice</h2><div class="form"><label>Nom<input id="ne-n" placeholder="Ex. Tirage menton"></label><label>Groupe musculaire<select id="ne-m">${Object.entries(MUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Mesure<select id="ne-t">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</select></label><div><button class="btn blk" id="ne-lb" data-a="neLogo">Ajouter un logo à l’exercice ?</button><input type="hidden" id="ne-lg" value=""><div id="ne-lgp" style="display:none">${LOGO_POS.map(([p,t])=>`<div class="lgt">${t}</div><div class="lgg">${LOGO_ZON.map(([z,zn])=>`<button class="lgo" data-a="nePick" data-v="${p+z}" data-n="${esc(t+' · '+zn)}">${figC(p+z,[])}<small>${zn}</small></button>`).join('')}</div>`).join('')}</div></div><label>Ou un autre dessin<select id="ne-p"><option value="">Automatique (selon le muscle)</option>${Object.keys(POSES).filter(k=>k!=='stand'&&!POSES[k].blue).map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label></div>`,`<button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="neOk">Créer</button>`),
+ neLogo:()=>{const p=$('#ne-lgp');if(!p)return;const on=p.style.display==='none';p.style.display=on?'':'none';if(on)try{p.scrollIntoView({block:'nearest'})}catch(e){}},
+ nePick:el=>{const h=$('#ne-lg'),v=el.dataset.v,off=h.value===v;h.value=off?'':v;document.querySelectorAll('.lgo').forEach(b=>b.classList.toggle('on',!off&&b===el));$('#ne-lb').textContent=off?'Ajouter un logo à l’exercice ?':'Logo choisi : '+el.dataset.n},
+ neOk:()=>{const n=$('#ne-n').value.trim();if(!n){$('#ne-n').focus();return}const m=$('#ne-m').value;const e={id:'c-'+uid(),n,m:[m],t:$('#ne-t').value,pose:$('#ne-lg').value||$('#ne-p').value||POSE_BY_MUS[m],custom:true};S.custom.push(e);touchCfg();
   if(view.name==='workout'&&W){W.items.push(mkItem(e.id));saveW()}else if(view.name==='dayedit'){curDay().items.push(it(e.id,3,{reps:10}));touchCfg()}
   closeSheet();render();toast('Exercice créé')},
  delEx:el=>{confirmSheet('Supprimer cet exercice ?','Il disparaît de la bibliothèque. Les séances passées gardent leurs données.','Supprimer',()=>{S.custom=S.custom.filter(e=>e.id!==el.dataset.e);touchCfg();go('progress')})},
@@ -3575,7 +3631,7 @@ const A={
    const g=item.ss?ssGroup(W.items,item.ss):null;
    if(g&&g[g.length-1]!==k){const nk=g[g.indexOf(k)+1];if(!s.pr)toast('Enchaîne : '+ex(W.items[nk].exId).n);setTimeout(()=>{exScroll(nk)},200)}
    else if(item.sets[j+1]&&item.sets[j+1].d&&!item.sets[j+1].done){if(!s.pr)toast('Drop set : enchaîne sans repos, charge plus légère')}
-   else if(item.rest>0)W.rest={end:Date.now()+item.rest*1000,total:item.rest,name:g?'Superset':ex(item.exId).n};
+   else if(item.rest>0)W.rest={end:Date.now()+item.rest*1000,total:item.rest,k:k,name:g?'Superset':ex(item.exId).n};
    /* Fin d'un tour de superset : on revient au 1er exercice du superset pour le tour suivant */
    if(g&&g[g.length-1]===k&&g.some(i=>W.items[i].sets.some(x=>!x.done))){const f=g[0];setTimeout(()=>{exScroll(f)},250);if(!s.pr)toast('Tour terminé : retour à '+ex(W.items[f].exId).n)}}
   else{s.done=false;s.pr=false}
@@ -3588,7 +3644,10 @@ const A={
  setW:el=>{const s=W.items[+el.dataset.k].sets[+el.dataset.j];s.w=!s.w;saveW();closeSheet();render()},
  setDel:el=>{W.items[+el.dataset.k].sets.splice(+el.dataset.j,1);saveW();closeSheet();render()},
  setRest:el=>{const k=+el.dataset.k;openSheet(`<h2>Temps de repos</h2><p class="mut" style="margin:0">${esc(ex(W.items[k].exId).n)}</p><div class="chips" style="flex-wrap:wrap">${[0,15,25,30,45,60,75,90,120,150,180,240,300].map(v=>`<button class="chip ${W.items[k].rest===v?'on':''}" data-a="restSet" data-k="${k}" data-v="${v}">${fmtRest(v)}</button>`).join('')}</div>`)},
- restSet:el=>{W.items[+el.dataset.k].rest=+el.dataset.v;saveW();closeSheet();render()},
+ restSet:el=>{const k=+el.dataset.k,v=+el.dataset.v;W.items[k].rest=v;
+  /* Repos en cours pour cet exercice : il prend tout de suite la nouvelle durée (et un seul son à la fin) */
+  if(W.rest&&W.rest.k===k){if(v>0){const st=W.rest.end-W.rest.total*1000;W.rest.end=Math.max(st+v*1000,Date.now()+1000);W.rest.total=v}else W.rest=null}
+  saveW();closeSheet();render();renderRest();restCue()},
  restAdj:el=>{if(!W.rest)return;W.rest.end+= +el.dataset.v*1000;W.rest.total=Math.max(W.rest.total,Math.ceil((W.rest.end-Date.now())/1000));saveW();tick();restCue()},
  restSkip:()=>{W.rest=null;saveW();renderRest();restCue()},
  sndPick:()=>openSnd(false),
@@ -4049,7 +4108,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V6.7',APP_BUILD='23/11/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V6.8',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
