@@ -2495,13 +2495,31 @@ function musView(list){
  return `<div class="top" style="justify-content:flex-start;gap:14px"><button class="btn backb" data-a="cat" data-v="all">${ic('back')}Retour</button><h1>Par muscle</h1></div>
  <div class="chips wrap" style="margin-top:14px"><button class="chip ${m==='all'?'on':''}" data-a="musF" data-v="all">Tous les muscles</button>${G.map(g=>`<button class="chip ${m===g?'on':''}" data-a="musF" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
  ${G.filter(g=>m==='all'||m===g).map(g=>`<div class="sec"><div class="hd"><h2 style="text-transform:uppercase;letter-spacing:.04em">${esc(g)}</h2></div><div class="grid">${all.filter(x=>x.g===g).map(x=>x.h).join('')}</div></div>`).join('')||`<div class="card empty" style="margin-top:16px"><p>Aucun programme par muscle.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`}`}
+/* ----- Programmes personnels : ceux que j'ai créés (non fournis par JeFIT), avec la dernière séance faite ----- */
+const myProgs=()=>S.programs.filter(p=>!p.builtin);
+function progLast(pid){let b=null;S.sessions.forEach(s=>{if(s&&s.programId===pid&&(!b||s.start>b.start))b=s});return b}
+function lastTxt(s){if(!s)return 'Jamais faite';const a=new Date(s.start),t=new Date();a.setHours(0,0,0,0);t.setHours(0,0,0,0);const d=Math.round((t-a)/864e5);
+ return 'Dernière fois : '+(d<=0?'aujourd’hui':d===1?'hier':`il y a ${d} jours`)+' ('+DSHORT.format(s.start)+')'}
+function persoCard(){const L=myProgs();let last=null;L.forEach(p=>{const s=progLast(p.id);if(s&&(!last||s.start>last.start))last=s});
+ return `<button class="card pcard" data-a="cat" data-v="perso" style="text-align:left;border:1px solid #7A5AF8"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill"><i class="dot" style="background:#7A5AF8"></i>Personnels</span><span class="mut" style="font-size:13px">${L.length} programme${L.length>1?'s':''}</span></div>
+ <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#7A5AF8;color:#fff;font-size:24px">★</span><h2 style="margin:0">Programmes personnels</h2></div>
+ <div class="days">${L.length?(last?esc(lastTxt(last))+' · '+esc(last.name):'Tes programmes créés à la main, prêts à lancer.'):'Aucun pour l’instant : touche « Nouveau » pour créer le tien.'}</div></button>`}
+function persoView(){const L=myProgs();
+ const row=p=>{const s=progLast(p.id),n=p.days.reduce((a,d)=>a+d.items.length,0);
+  return `<div class="card pcard"><h2>${esc(p.name)}</h2><div class="mut" style="font-size:13px">${p.days.length} séance${p.days.length>1?'s':''} · ${n} exercice${n>1?'s':''}</div>
+  <div style="font-size:13px;font-weight:700;margin-top:6px;color:${s?'var(--acc)':'var(--mut)'}">🕒 ${esc(lastTxt(s))}${s&&p.days.length>1?' · '+esc(s.name):''}</div>
+  <div class="row">${p.days.filter(d=>d.items.length).slice(0,4).map(d=>`<button class="btn pri" data-a="startDay" data-p="${p.id}" data-d="${d.id}">${ic('timer')}${p.days.length>1?esc(d.name):'Faire la séance'}</button>`).join('')||`<button class="btn pri" data-a="editDay" data-p="${p.id}" data-d="${p.days[0]?p.days[0].id:''}">${ic('plus')}Ajouter des exercices</button>`}</div>
+  <div class="row"><button class="btn" data-a="openProgram" data-p="${p.id}">Ouvrir / modifier</button><button class="btn dng" data-a="progDel" data-p="${p.id}">${ic('trash')}Supprimer</button></div></div>`};
+ return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><button class="btn backb" data-a="cat" data-v="all">${ic('back')}Retour</button><h1>Programmes personnels</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button></div>
+ <div class="grid sec" style="margin-top:16px">${L.map(row).join('')||`<div class="card empty"><p>Aucun programme personnel. Ceux que tu crées (ou dupliques) arrivent ici.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`}</div>`}
 VIEWS.programs=()=>{
  const f=view.cat||'all';
+ if(f==='perso')return persoView();
  const list=S.programs.filter(p=>f==='all'||p.cat===f);
  if(f==='muscle')return musView(list);
  return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><h1>Programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button><button class="btn sm" data-a="newEx">${ic('plus')}Créer un exercice</button><button class="btn sm" data-a="tab" data-v="anatomie">🫀 Anatomie</button></div>
- ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
- <div class="grid sec" style="margin-top:16px">${f==='all'?quickCard():''}${f==='all'||f==='lafay'?lafCard():''}${f==='gomuscu'?gmCard():''}${TEMPO.filter(p=>f==='all'||f==='tempo'||f===(p.cat||'abdo')).map(tempoCard).join('')}${list.map(progCard).join('')||(f==='lafay'?'':`<div class="card empty"><p>Aucun programme dans cette catégorie.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`)}</div>`;
+ ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button><button class="chip" data-a="cat" data-v="perso">★ Personnels</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
+ <div class="grid sec" style="margin-top:16px">${f==='all'?persoCard()+quickCard():''}${f==='all'||f==='lafay'?lafCard():''}${f==='gomuscu'?gmCard():''}${TEMPO.filter(p=>f==='all'||f==='tempo'||f===(p.cat||'abdo')).map(tempoCard).join('')}${list.map(progCard).join('')||(f==='lafay'?'':`<div class="card empty"><p>Aucun programme dans cette catégorie.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`)}</div>`;
 };
 /* Carte « Sport en minutes » (ex-onglet Express) en tête des programmes */
 function quickCard(){
@@ -3559,7 +3577,7 @@ const A={
  progEdit:el=>{const p=S.programs.find(x=>x.id===el.dataset.p);openSheet(`<h2>Modifier</h2><div class="form"><label>Nom<input id="pe-n" value="${esc(p.name)}"></label><label>Catégorie<select id="pe-c">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${k===p.cat?'selected':''}>${c.n}</option>`).join('')}</select></label><label>Description<textarea id="pe-d" style="font:15px var(--f-body);min-height:90px">${esc(p.desc)}</textarea></label></div>`,`<button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="peOk" data-p="${p.id}">Enregistrer</button>`)},
  peOk:el=>{const p=S.programs.find(x=>x.id===el.dataset.p);p.name=$('#pe-n').value.trim()||p.name;p.cat=$('#pe-c').value;p.desc=$('#pe-d').value.trim();touchCfg();closeSheet();render()},
  progDup:el=>{const p=clone(S.programs.find(x=>x.id===el.dataset.p));p.id=uid();p.name+=' (copie)';p.builtin=false;p.days.forEach(d=>{d.id=uid();d.items.forEach(i=>i.id=uid())});S.programs.unshift(p);touchCfg();closeSheet();go('program',{pid:p.id});toast('Programme dupliqué')},
- progDel:el=>{const id=el.dataset.p;confirmSheet('Supprimer ce programme ?','L’historique des séances déjà faites est conservé.','Supprimer',()=>{S.programs=S.programs.filter(x=>x.id!==id);touchCfg();go('programs')})},
+ progDel:el=>{const id=el.dataset.p;confirmSheet('Supprimer ce programme ?','L’historique des séances déjà faites est conservé.','Supprimer',()=>{S.programs=S.programs.filter(x=>x.id!==id);touchCfg();go('programs',view.cat==='perso'?{cat:'perso'}:{});toast('Programme supprimé')})},
  addDay:el=>{const p=S.programs.find(x=>x.id===el.dataset.p);const d=day('Séance '+String.fromCharCode(65+p.days.length),[]);p.days.push(d);touchCfg();go('dayedit',{pid:p.id,did:d.id})},
  delDay:el=>{confirmSheet('Supprimer cette séance du programme ?','','Supprimer',()=>{const p=S.programs.find(x=>x.id===el.dataset.p);p.days=p.days.filter(d=>d.id!==el.dataset.d);touchCfg();go('program',{pid:p.id})})},
  isets:el=>{const d=curDay(),i=d.items[+el.dataset.k];i.sets=Math.max(1,Math.min(20,i.sets+ +el.dataset.v));touchCfg();render()},
@@ -4136,7 +4154,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.1',APP_BUILD='27/11/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.2',APP_BUILD='02/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
