@@ -431,14 +431,18 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .chs .cl{flex:none;width:16px;height:6px;background:var(--line);margin:0 -2px}
 .chs .cl.on{background:var(--acc)}
 .chg{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;max-width:640px}
-.cht{position:relative;height:116px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 0 var(--soft2);font:800 26px var(--f-disp);color:var(--fg);display:flex;align-items:center;justify-content:center;text-transform:uppercase;cursor:pointer;-webkit-user-select:none;user-select:none}
-.cht:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 var(--soft2);border-color:var(--acc)}
+.cht{position:relative;height:116px;border-radius:20px;background:var(--card);border:0;box-shadow:0 5px 0 rgba(0,0,0,.35);font:800 26px var(--f-disp);color:var(--fg);display:flex;align-items:center;justify-content:center;text-transform:uppercase;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cht:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .cht .dots{position:absolute;top:6px;right:6px;width:44px;height:34px;border-radius:10px;color:var(--mut);font-size:15px;letter-spacing:1px}
-.chrun{display:flex;flex-direction:column;align-items:center;padding-top:22px;max-width:640px}
-.chring{position:relative;width:76vw;height:76vw;max-width:330px;max-height:330px}
+.chrun{display:flex;flex-direction:column;align-items:center;padding-top:22px;max-width:640px;margin:0 auto}
+/* anneau : selon la largeur ET la hauteur de l'écran (iPhone en portrait ou paysage), un seul contour */
+.chring{position:relative;width:72vw;height:72vw;max-width:330px;max-height:330px}
+@media (max-height:760px){.chring{width:46vh;height:46vh}.chc b{font-size:66px}}
+@media (orientation:landscape) and (max-height:600px){.chrun{padding-top:4px}.chring{width:52vh;height:52vh}.btn.chstop{margin-top:14px}}
 .chring svg{width:100%;height:100%;display:block}
 .chring #chp{transition:stroke-dashoffset .25s linear}
-.chring .knob{position:absolute;left:50%;top:-16px;width:56px;height:30px;margin-left:-28px;border-radius:15px;background:var(--gradv)}
+/* bouton du chrono posé SUR l'anneau : il cache la jonction début / fin (pas d'encoche) */
+.chring .knob{position:absolute;z-index:2;left:50%;top:-14px;width:56px;height:44px;margin-left:-28px;border-radius:16px;background:var(--gradv);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .chc{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .chc small{font:800 15px var(--f-disp);color:var(--mut);text-transform:uppercase}
 .chc b{font:800 84px/1 var(--f-disp);font-variant-numeric:tabular-nums;color:var(--fg)}
@@ -2683,7 +2687,7 @@ const chLbl=s=>s<60?s+'s':Math.floor(s/60)+'min'+(s%60?' '+(s%60)+'s':'');
 function chSeries(){const n=chN(),tot=Math.max(5,n+2);let h=`<button class="cb rs" data-a="chReset" aria-label="Remettre les séries à zéro" title="Remettre à zéro">↻</button>`;
  for(let i=1;i<=tot;i++)h+=`<i class="cl ${i<=n?'on':''}"></i><button class="cb ${i<=n?'on':''}" data-a="chSer" aria-label="Séries">${i}</button>`;return h}
 function chRunHTML(){
- return `<div class="chrun"><div class="chring"><i class="knob"></i><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="chgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient></defs><circle cx="100" cy="100" r="88" style="fill:var(--card);stroke:var(--soft)" stroke-width="12"/><circle id="chp" cx="100" cy="100" r="88" fill="none" stroke="url(#chgr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${CH_C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="chc"><small>${chLbl(CHR.total)}</small><b id="chv"></b></div></div>
+ return `<div class="chrun"><div class="chring"><i class="knob"></i><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="chgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient></defs><circle cx="100" cy="100" r="94" style="fill:var(--card)"/><circle id="chp" cx="100" cy="100" r="88" fill="none" stroke="url(#chgr)" stroke-width="12" stroke-linecap="butt" stroke-dasharray="${CH_C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="chc"><small>${chLbl(CHR.total)}</small><b id="chv"></b></div></div>
  <button class="btn pri chstop" data-a="chStop">Stop</button></div>`}
 VIEWS.chrono=()=>`<div class="top"><h1>Chrono</h1></div><div class="eyebrow">Séries terminées</div><div class="chs">${chSeries()}</div>`+
  (CHR?chRunHTML():`<div class="chg">${chList().map((s,i)=>`<div class="cht" data-a="chGo" data-i="${i}" role="button">${chLbl(s)}<button class="dots" data-a="chEdit" data-i="${i}" aria-label="Changer la durée">•••</button></div>`).join('')}</div>
@@ -2696,6 +2700,9 @@ function chEnd(done){clearInterval(CHT);CHT=null;CHR=null;try{chLock&&chLock.rel
  if(done){const sk=sndCfg().k;if(sk!=='aucun')sndPlay(sk,true);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
   chSetN(chN()+1);if(document.hidden)notif('Chrono terminé ⏱','Série '+chN()+' terminée 💪');toast('Série '+chN()+' terminée 💪')}
  if(view.name==='chrono')render()}
+/* Écran allumé pendant le chrono ; le système relâche le verrou quand on quitte l'app : on le reprend au retour */
+function chWake(){try{if(CHR&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{chLock=l}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CHR){chWake();chTick()}});
 function chSerBody(){const n=chN();return `<h2>Séries terminées : ${n}</h2><div><button class="mi" data-a="chAdd" data-v="1">${ic('plus')}Ajouter une série</button>${n?`<button class="mi" data-a="chAdd" data-v="-1">${ic('cross')}Retirer une série</button><button class="mi dng" data-a="chReset">↻ Remettre à zéro</button>`:''}</div>`}
 
 /* ----- Séance en cours ----- */
@@ -3678,7 +3685,7 @@ const A={
  myProgs:()=>go('programs',{cat:'perso'}),
  /* Chrono libre */
  chGo:el=>{if(CHR)return;audio();const s=chList()[+el.dataset.i];CHR={end:Date.now()+s*1000,total:s,ls:null};CHT=setInterval(chTick,250);
-  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{chLock=l}).catch(()=>{})}catch(e){}render();chTick()},
+  chWake();render();chTick()},
  chStop:()=>chEnd(false),
  chSer:()=>openSheet(chSerBody()),
  chAdd:el=>{chSetN(chN()+ +el.dataset.v);closeSheet();render()},
@@ -4270,7 +4277,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.4',APP_BUILD='04/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.6',APP_BUILD='04/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
