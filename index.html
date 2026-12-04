@@ -423,6 +423,33 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .restbar .t small{display:block;font:600 12px var(--f-body);opacity:.7;margin-bottom:3px}
 .restbar .btn{background:rgba(127,127,127,.25);color:inherit;min-height:42px;padding:0 12px}
 .restbar .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--grad)}
+/* ===== Onglet Chrono (minuteurs libres) ===== */
+.chs{display:flex;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 14px;margin:6px 0 14px}
+.chs .cb{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 22px var(--f-disp);background:var(--soft);color:var(--mut);position:relative;z-index:1;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.chs .cb.on{background:var(--gradv);color:var(--acc-ink)}
+.chs .cb.rs{width:60px;height:60px;font-size:28px;background:var(--soft2);color:var(--fg)}
+.chs .cl{flex:none;width:16px;height:6px;background:var(--line);margin:0 -2px}
+.chs .cl.on{background:var(--acc)}
+.chg{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;max-width:640px}
+.cht{position:relative;height:116px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 0 var(--soft2);font:800 26px var(--f-disp);color:var(--fg);display:flex;align-items:center;justify-content:center;text-transform:uppercase;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cht:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 var(--soft2);border-color:var(--acc)}
+.cht .dots{position:absolute;top:6px;right:6px;width:44px;height:34px;border-radius:10px;color:var(--mut);font-size:15px;letter-spacing:1px}
+.chrun{display:flex;flex-direction:column;align-items:center;padding-top:22px;max-width:640px}
+.chring{position:relative;width:76vw;height:76vw;max-width:330px;max-height:330px}
+.chring svg{width:100%;height:100%;display:block}
+.chring #chp{transition:stroke-dashoffset .25s linear}
+.chring .knob{position:absolute;left:50%;top:-16px;width:56px;height:30px;margin-left:-28px;border-radius:15px;background:var(--gradv)}
+.chc{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chc small{font:800 15px var(--f-disp);color:var(--mut);text-transform:uppercase}
+.chc b{font:800 84px/1 var(--f-disp);font-variant-numeric:tabular-nums;color:var(--fg)}
+.btn.chstop{margin-top:34px;min-width:190px;min-height:60px;border-radius:30px;font:800 22px var(--f-disp);background:var(--gradv);color:var(--acc-ink);box-shadow:0 5px 0 #B8480A}
+@media (prefers-reduced-motion:reduce){.chring #chp{transition:none}}
+/* Chrono d'effort (exercice au temps) : même barre que le repos, en vert */
+.effbar .in{border-color:var(--ok)}
+.effbar .bar{background:var(--ok)}
+.effbar .btn.pri{background:var(--ok);color:#fff}
+.srow .ck.ckp{background:rgba(34,197,94,.16);color:var(--ok)}
+.srow .ck.ckp svg{fill:currentColor;stroke-width:2}
 
 /* ---------- Historique ---------- */
 .hcard .meta{display:flex;gap:22px;margin:10px 0 2px}
@@ -2366,7 +2393,7 @@ let view={name:'home'},sheetOpen=false;
 function go(name,p={}){view={name,...p};render();window.scrollTo(0,0);vfxRun()}
 /* Effets d'arrivée sur une page (fondu, fils d'or) : joués une fois à chaque changement de page */
 let vfxT=null;function vfxRun(){const b=document.body;if(!b||reduceMotion())return;b.classList.remove('vfx');void b.offsetWidth;b.classList.add('vfx');clearTimeout(vfxT);vfxT=setTimeout(()=>b.classList.remove('vfx'),2000)}
-const TABS=[['home','Accueil','home'],['programs','Programmes','list'],['badges','Badges','medal'],['community','Communauté','users'],['progress','Progrès','chart'],['settings','Paramètres','gear']];
+const TABS=[['home','Accueil','home'],['programs','Programmes','list'],['chrono','Chrono','timer'],['badges','Badges','medal'],['community','Communauté','users'],['progress','Progrès','chart'],['settings','Paramètres','gear']];
 function navHTML(){
  const tabOf={program:'programs',dayedit:'programs',quick:'programs',lafay:'programs',anatomie:'programs',session:'home',history:'home',exercise:'progress',cview:'community'};
  const cur=tabOf[view.name]||view.name;
@@ -2501,24 +2528,25 @@ function progLast(pid){let b=null;S.sessions.forEach(s=>{if(s&&s.programId===pid
 function lastTxt(s){if(!s)return 'Jamais faite';const a=new Date(s.start),t=new Date();a.setHours(0,0,0,0);t.setHours(0,0,0,0);const d=Math.round((t-a)/864e5);
  return 'Dernière fois : '+(d<=0?'aujourd’hui':d===1?'hier':`il y a ${d} jours`)+' ('+DSHORT.format(s.start)+')'}
 function persoCard(){const L=myProgs();let last=null;L.forEach(p=>{const s=progLast(p.id);if(s&&(!last||s.start>last.start))last=s});
- return `<button class="card pcard" data-a="cat" data-v="perso" style="text-align:left;border:1px solid #7A5AF8"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill"><i class="dot" style="background:#7A5AF8"></i>Personnels</span><span class="mut" style="font-size:13px">${L.length} programme${L.length>1?'s':''}</span></div>
- <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#7A5AF8;color:#fff;font-size:24px">★</span><h2 style="margin:0">Programmes personnels</h2></div>
+ return `<button class="card pcard" data-a="cat" data-v="perso" style="text-align:left;border:1px solid #7A5AF8"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill"><i class="dot" style="background:#7A5AF8"></i>Mes programmes</span><span class="mut" style="font-size:13px">${L.length} programme${L.length>1?'s':''}</span></div>
+ <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><span style="width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#7A5AF8;color:#fff;font-size:24px">★</span><h2 style="margin:0">Mes programmes</h2></div>
  <div class="days">${L.length?(last?esc(lastTxt(last))+' · '+esc(last.name):'Tes programmes créés à la main, prêts à lancer.'):'Aucun pour l’instant : touche « Nouveau » pour créer le tien.'}</div></button>`}
 function persoView(){const L=myProgs();
  const row=p=>{const s=progLast(p.id),n=p.days.reduce((a,d)=>a+d.items.length,0);
   return `<div class="card pcard"><h2>${esc(p.name)}</h2><div class="mut" style="font-size:13px">${p.days.length} séance${p.days.length>1?'s':''} · ${n} exercice${n>1?'s':''}</div>
   <div style="font-size:13px;font-weight:700;margin-top:6px;color:${s?'var(--acc)':'var(--mut)'}">🕒 ${esc(lastTxt(s))}${s&&p.days.length>1?' · '+esc(s.name):''}</div>
+  ${s&&p.days.some(d=>d.id===s.dayId&&d.items.length)?`<div class="row"><button class="btn pri" style="background:#7A5AF8" data-a="startDay" data-p="${p.id}" data-d="${s.dayId}">↻ Refaire la dernière séance</button></div>`:''}
   <div class="row">${p.days.filter(d=>d.items.length).slice(0,4).map(d=>`<button class="btn pri" data-a="startDay" data-p="${p.id}" data-d="${d.id}">${ic('timer')}${p.days.length>1?esc(d.name):'Faire la séance'}</button>`).join('')||`<button class="btn pri" data-a="editDay" data-p="${p.id}" data-d="${p.days[0]?p.days[0].id:''}">${ic('plus')}Ajouter des exercices</button>`}</div>
   <div class="row"><button class="btn" data-a="openProgram" data-p="${p.id}">Ouvrir / modifier</button><button class="btn dng" data-a="progDel" data-p="${p.id}">${ic('trash')}Supprimer</button></div></div>`};
- return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><button class="btn backb" data-a="cat" data-v="all">${ic('back')}Retour</button><h1>Programmes personnels</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button></div>
- <div class="grid sec" style="margin-top:16px">${L.map(row).join('')||`<div class="card empty"><p>Aucun programme personnel. Ceux que tu crées (ou dupliques) arrivent ici.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`}</div>`}
+ return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><button class="btn backb" data-a="cat" data-v="all">${ic('back')}Retour</button><h1>Mes programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button></div>
+ <div class="grid sec" style="margin-top:16px">${L.map(row).join('')||`<div class="card empty"><p>Aucun programme à toi pour l’instant. Ceux que tu crées (ou dupliques) arrivent ici.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`}</div>`}
 VIEWS.programs=()=>{
  const f=view.cat||'all';
  if(f==='perso')return persoView();
  const list=S.programs.filter(p=>f==='all'||p.cat===f);
  if(f==='muscle')return musView(list);
  return `<div class="top" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><h1>Programmes</h1><button class="btn pri sm" data-a="newProgram">${ic('plus')}Nouveau</button><button class="btn sm" data-a="newEx">${ic('plus')}Créer un exercice</button><button class="btn sm" data-a="tab" data-v="anatomie">🫀 Anatomie</button></div>
- ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button><button class="chip" data-a="cat" data-v="perso">★ Personnels</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
+ ${avoidBar()}<div class="chips wrap" style="margin-top:14px"><button class="chip ${f==='all'?'on':''}" data-a="cat" data-v="all">Tous</button><button class="chip" data-a="cat" data-v="perso" style="border-color:#7A5AF8;color:#7A5AF8;font-weight:800">★ Mes programmes${myProgs().length?' ('+myProgs().length+')':''}</button>${Object.entries(CATS).map(([k,c])=>`<button class="chip ${f===k?'on':''}" data-a="cat" data-v="${k}">${c.n}</button>`).join('')}<button class="chip" data-a="jeride">Vélo · JeRIDE</button></div>
  <div class="grid sec" style="margin-top:16px">${f==='all'?persoCard()+quickCard():''}${f==='all'||f==='lafay'?lafCard():''}${f==='gomuscu'?gmCard():''}${TEMPO.filter(p=>f==='all'||f==='tempo'||f===(p.cat||'abdo')).map(tempoCard).join('')}${list.map(progCard).join('')||(f==='lafay'?'':`<div class="card empty"><p>Aucun programme dans cette catégorie.</p><button class="btn pri" data-a="newProgram">Créer un programme</button></div>`)}</div>`;
 };
 /* Carte « Sport en minutes » (ex-onglet Express) en tête des programmes */
@@ -2604,7 +2632,7 @@ function progCard(p){
 VIEWS.program=()=>{
  const p=S.programs.find(x=>x.id===view.pid);if(!p)return VIEWS.programs();
  const c=CATS[p.cat]||CATS.libre;
- return `<div class="top"><button class="btn backb" data-a="tab" data-v="programs">${ic('back')}Retour</button><div class="acts"><button class="ib" data-a="progMenu" data-p="${p.id}" aria-label="Options">${ic('dots')}</button></div></div>
+ return `<div class="top">${p.builtin?`<button class="btn backb" data-a="tab" data-v="programs">${ic('back')}Retour</button>`:`<button class="btn backb" data-a="myProgs">${ic('back')}Mes programmes</button>`}<div class="acts"><button class="ib" data-a="progMenu" data-p="${p.id}" aria-label="Options">${ic('dots')}</button></div></div>
  <span class="pill"><i class="dot" style="background:${c.c}"></i>${c.n}</span>
  <h1 style="margin-top:10px">${esc(p.name)}</h1>
  ${p.desc?`<p class="mut" style="max-width:68ch">${esc(p.desc)}</p>`:''}
@@ -2639,10 +2667,36 @@ VIEWS.dayedit=()=>{
     <label class="fld">Repos<select id="ix${k}" data-f="it" data-k="${k}" data-c="rest">${[0,15,25,30,40,45,60,75,90,105,120,150,180,240,300].map(v=>`<option value="${v}" ${+i.rest===v?'selected':''}>${fmtRest(v)}</option>`).join('')}</select></label>
    </div>
    <input class="search" style="height:40px;margin-top:10px;font-size:14px;background:var(--soft)" id="in${k}" data-f="it" data-k="${k}" data-c="note" value="${esc(i.note)}" placeholder="Note (optionnel)"></div>
-   <div class="vbtns"><button class="ib" data-a="imove" data-k="${k}" data-v="-1" aria-label="Monter">${ic('up')}</button><button class="ib" data-a="imove" data-k="${k}" data-v="1" aria-label="Descendre">${ic('down')}</button><button class="ib" style="color:var(--danger)" data-a="idel" data-k="${k}" aria-label="Supprimer">${ic('trash')}</button></div></div>`}).join(''):`<div class="empty">${fig('stand',[])}<p>Pas encore de mouvement dans cette séance.</p></div>`}
+   <div class="vbtns"><button class="ib" data-a="iswap" data-k="${k}" aria-label="Changer d’exercice" title="Changer d’exercice">${ic('swap')}</button><button class="ib" data-a="imove" data-k="${k}" data-v="-1" aria-label="Monter">${ic('up')}</button><button class="ib" data-a="imove" data-k="${k}" data-v="1" aria-label="Descendre">${ic('down')}</button><button class="ib" style="color:var(--danger)" data-a="idel" data-k="${k}" aria-label="Supprimer">${ic('trash')}</button></div></div>`}).join(''):`<div class="empty">${fig('stand',[])}<p>Pas encore de mouvement dans cette séance.</p></div>`}
  </div>
  <div class="btnrow" style="margin-top:14px"><button class="btn pri" style="flex:2" data-a="picker" data-m="day">${ic('plus')}Ajouter des exercices</button><button class="btn" style="flex:1" data-a="cardio" data-m="day">❤️ Cardio</button></div>`;
 };
+
+/* ===================== Chrono : minuteurs libres (hors programmes et hors séance) =====================
+   8 durées réglables (« ••• »), mémorisées sur l'appareil ; un compteur de séries terminées (+1 à la fin de chaque chrono). */
+const CH_DEF=[25,45,60,90,120,180,300,600],CH_C=552.9; /* CH_C : périmètre de l'anneau (r = 88) */
+let CHR=null,CHT=null,chLock=null;
+const chList=()=>{const L=LS.get('jefit.chronos',null);return Array.isArray(L)&&L.length===CH_DEF.length?L:CH_DEF.slice()};
+const chN=()=>+LS.get('jefit.chronoN',0)||0;
+const chSetN=n=>LS.set('jefit.chronoN',Math.max(0,n));
+const chLbl=s=>s<60?s+'s':Math.floor(s/60)+'min'+(s%60?' '+(s%60)+'s':'');
+function chSeries(){const n=chN(),tot=Math.max(5,n+2);let h=`<button class="cb rs" data-a="chReset" aria-label="Remettre les séries à zéro" title="Remettre à zéro">↻</button>`;
+ for(let i=1;i<=tot;i++)h+=`<i class="cl ${i<=n?'on':''}"></i><button class="cb ${i<=n?'on':''}" data-a="chSer" aria-label="Séries">${i}</button>`;return h}
+function chRunHTML(){
+ return `<div class="chrun"><div class="chring"><i class="knob"></i><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="chgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient></defs><circle cx="100" cy="100" r="88" style="fill:var(--card);stroke:var(--soft)" stroke-width="12"/><circle id="chp" cx="100" cy="100" r="88" fill="none" stroke="url(#chgr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${CH_C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="chc"><small>${chLbl(CHR.total)}</small><b id="chv"></b></div></div>
+ <button class="btn pri chstop" data-a="chStop">Stop</button></div>`}
+VIEWS.chrono=()=>`<div class="top"><h1>Chrono</h1></div><div class="eyebrow">Séries terminées</div><div class="chs">${chSeries()}</div>`+
+ (CHR?chRunHTML():`<div class="chg">${chList().map((s,i)=>`<div class="cht" data-a="chGo" data-i="${i}" role="button">${chLbl(s)}<button class="dots" data-a="chEdit" data-i="${i}" aria-label="Changer la durée">•••</button></div>`).join('')}</div>
+ <p class="mut" style="font-size:13px;margin:16px 0 0;max-width:640px">Touche un chrono pour le lancer · « ••• » pour changer sa durée · touche les séries pour en ajouter une ou remettre à zéro.</p>`);
+function chTick(){if(!CHR)return;const left=(CHR.end-Date.now())/1000,sec=Math.max(0,Math.ceil(left));
+ const v=$('#chv'),p=$('#chp');if(v)v.textContent=sec<60?String(sec):fmtT(sec);if(p)p.setAttribute('stroke-dashoffset',String(CH_C*(1-Math.max(0,left)/CHR.total)));
+ if(sec!==CHR.ls){CHR.ls=sec;const sk=sndCfg().k;if(sk!=='aucun'&&sec>0&&sec<=3)sndPlay(sk,false)}
+ if(left<=0)chEnd(true)}
+function chEnd(done){clearInterval(CHT);CHT=null;CHR=null;try{chLock&&chLock.release()}catch(e){}chLock=null;
+ if(done){const sk=sndCfg().k;if(sk!=='aucun')sndPlay(sk,true);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+  chSetN(chN()+1);if(document.hidden)notif('Chrono terminé ⏱','Série '+chN()+' terminée 💪');toast('Série '+chN()+' terminée 💪')}
+ if(view.name==='chrono')render()}
+function chSerBody(){const n=chN();return `<h2>Séries terminées : ${n}</h2><div><button class="mi" data-a="chAdd" data-v="1">${ic('plus')}Ajouter une série</button>${n?`<button class="mi" data-a="chAdd" data-v="-1">${ic('cross')}Retirer une série</button><button class="mi dng" data-a="chReset">↻ Remettre à zéro</button>`:''}</div>`}
 
 /* ----- Séance en cours ----- */
 VIEWS.workout=()=>{
@@ -2699,7 +2753,7 @@ function exCard(item,k){
  <div class="sets" style="--n:${t.cols.length}"><div class="srow h"><span>SÉRIE</span><span>PRÉCÉDENT</span>${t.lab.map(l=>`<span>${l}</span>`).join('')}<span>${ic('check').replace('<svg','<svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:3"')}</span></div>
  ${item.sets.map((s,j)=>{const pv=pvOf(item,last,j);let n=0;item.sets.slice(0,j+1).forEach(x=>{if(!x.w&&!x.d&&!x.f)n++});
   const up=s.done?upTxt(e.t,s,pv):'';
-  return `<div class="srow ${s.done?'done':''} ${s.w?'w':''} ${s.f?'f':''} ${s.d?'d':''}"><button class="sn" data-a="setMenu" data-k="${k}" data-j="${j}" title="${s.pr?'Nouveau record !':'Type de série'}">${s.pr&&s.done?TROPHY:setLbl(s,n)}</button><span class="pv">${pv?setTxt(e.t,pv):'–'}${up?`<b class="up">▲ ${up}</b>`:''}</span>${t.cols.map(c=>inp(item,k,j,c,pv)).join('')}<button class="ck" data-a="check" data-k="${k}" data-j="${j}" aria-label="Valider la série">${ic('check')}</button></div>`}).join('')}
+  return `<div class="srow ${s.done?'done':''} ${s.w?'w':''} ${s.f?'f':''} ${s.d?'d':''}"><button class="sn" data-a="setMenu" data-k="${k}" data-j="${j}" title="${s.pr?'Nouveau record !':'Type de série'}">${s.pr&&s.done?TROPHY:setLbl(s,n)}</button><span class="pv">${pv?setTxt(e.t,pv):'–'}${up?`<b class="up">▲ ${up}</b>`:''}</span>${t.cols.map(c=>inp(item,k,j,c,pv)).join('')}${e.t==='time'&&!s.done?`<button class="ck ckp" data-a="check" data-k="${k}" data-j="${j}" aria-label="Lancer le chrono de la série" title="Lancer le chrono">${ic('play')}</button>`:`<button class="ck" data-a="check" data-k="${k}" data-j="${j}" aria-label="Valider la série">${ic('check')}</button>`}</div>`}).join('')}
  </div><div class="addrow"><button class="btn addset" data-a="addSet" data-k="${k}">${ic('plus')}Ajouter une série</button><button class="btn addw" data-a="addWarm" data-k="${k}" title="Ajouter une série d’échauffement"><b>W</b>Échauffement</button></div></div>`;
 }
 function phOf(item,c,pv){const tv=c==='time'?(item.target&&item.target.time):(item.target&&item.target[c]);const v=pv&&pv[c]!=null?pv[c]:tv;return v==null?'':(c==='time'?fmtT(v):String(v))}
@@ -3399,7 +3453,7 @@ function prPop(name,val){prSound();try{navigator.vibrate&&navigator.vibrate([40,
  d.innerHTML=`<div class="prr"></div><div class="prt">${TROPHY.replace('width:22px;height:22px','width:150px;height:150px')}</div><div class="prl">Nouveau record !</div><div class="prn">${esc(name)}${val?' · '+esc(val):''}</div>`;
  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1150);setTimeout(()=>d.remove(),1600)}
 /* Arrête tout : séance, chrono de repos et sons déjà programmés */
-function stopSession(){W=null;saveW();unwake();restCue();const r=$('#restbar');if(r)r.remove();const l=$('#livebar');if(l)l.remove()}
+function stopSession(){W=null;saveW();unwake();restCue();const r=$('#restbar');if(r)r.remove();const ef=$('#effbar');if(ef)ef.remove();const l=$('#livebar');if(l)l.remove()}
 /* Annule les sons déjà programmés. Sur iOS 12, stop() sans argument échoue en silence : on passe 0
    et on débranche en plus le volume, sinon l'ancien décompte (ex. 1 min 30) sonne encore après le nouveau. */
 function restCue(){cueNodes.forEach(o=>{try{o.stop(0)}catch(e){}try{o._g&&o._g.disconnect()}catch(e){}try{o.disconnect()}catch(e){}});cueNodes=[];cueOn=false;
@@ -3417,8 +3471,43 @@ function sndBody(start){const c=sndCfg();
  <p class="mut" style="font-size:12px;margin:8px 0 0">Laisse l’écran allumé pendant le repos : téléphone verrouillé, le son peut être coupé par le système.</p>`}
 function openSnd(start){sndStart=start;audio();openSheet(sndBody(start),`<button class="btn pri blk" data-a="close">${start?'C’est parti':'Terminé'}</button>`)}
 function beep(){try{audio();[0,.22,.44].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i===2?1320:880;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.start(t);o.stop(t+.2)})}catch(e){}}
+/* ===== Chrono d'effort (exercices au temps : chaise contre le mur, gainage…) =====
+   ▶ lance 3 s de préparation puis le compte à rebours de l'objectif. À l'objectif : son + « Valider ou continuer ? ».
+   On peut tenir plus longtemps (le chrono continue) ou s'arrêter avant (« Terminé ») ; le temps se corrige avant
+   de valider, puis le repos de l'exercice démarre (pas de repos au milieu d'un superset : même règle que la validation). */
+const EFF_PREP=3;
+function effIdx(){if(!W||!W.eff)return -1;const id=W.eff.id;for(let i=0;i<W.items.length;i++)if(W.items[i].id===id)return i;return -1}
+function effSecs(){const f=W.eff;return Math.max(0,((f.stop||Date.now())-f.start)/1000)}
+function effStart(k,j){const item=W.items[k],s=item.sets[j];
+ const tg=s.time!=null?s.time:sugOf(item,j,'time',pvOf(item,lastFor(item.exId),j));
+ W.rest=null;restCue();W.eff={id:item.id,j:j,target:+tg||30,start:Date.now()+EFF_PREP*1000,stop:null,hit:false,ls:null};saveW();renderRest()}
+function renderEff(){let el=$('#effbar');
+ if(!W||!W.eff){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='effbar';el.className='restbar effbar';document.body.appendChild(el)}
+ el.innerHTML=`<div class="in"><div class="t"><small data-effl></small><span data-eff></span></div>${W.eff.stop?'<button class="btn pri" data-a="effAsk">Valider</button>':'<button class="btn" data-a="effStop">Terminé</button>'}<button class="btn" data-a="effCancel" aria-label="Annuler le chrono">✕</button><div class="bar"></div></div>`;
+ effTick(true)}
+function effTick(draw){if(!W||!W.eff)return;const f=W.eff,k=effIdx();
+ if(k<0||!W.items[k].sets[f.j]){W.eff=null;saveW();renderEff();return}
+ const t=((f.stop||Date.now())-f.start)/1000,n=ex(W.items[k].exId).n,tg=f.target;
+ const big=$('[data-eff]'),lab=$('[data-effl]'),bar=$('#effbar .bar');let txt,l;
+ if(t<0){txt='Prêt… '+Math.ceil(-t);l=n+' · objectif '+fmtT(tg)}
+ else if(t<tg&&!f.stop){txt=fmtT(Math.ceil(tg-t));l='Effort · '+n+' · temps restant'}
+ else{txt=fmtT(Math.floor(t));l=f.stop?'Arrêté · '+n+' · objectif '+fmtT(tg):'✓ Objectif atteint · tiens encore ou « Terminé »'}
+ if(big)big.textContent=txt;if(lab)lab.textContent=l;if(bar)bar.style.width=Math.min(100,Math.max(0,100*t/tg))+'%';
+ if(draw||f.stop)return;
+ const sec=Math.floor(t),prev=f.ls,sk=sndCfg().k;f.ls=sec;
+ if(sec>=tg&&!f.hit){f.hit=true;saveW();if(sk!=='aucun')sndPlay(sk,true);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+  if(document.hidden)notif('Objectif atteint ⏱',n+' : '+fmtT(tg));effAsk(tg,true)}
+ else if(prev!=null&&sec!==prev&&sk!=='aucun'){if(sec===0)sndPlay(sk,true);else if(sec<0||(sec>=tg-3&&sec<tg))sndPlay(sk,false)}}
+/* Feuille « temps réalisé » : à l'objectif (auto) ou après « Terminé » ; la valeur se corrige (24 = 24 s, 130 = 1:30) */
+function effAsk(v,auto){if(!W||!W.eff)return;const f=W.eff,k=effIdx();if(k<0)return;if(v==null)v=Math.floor(effSecs());
+ openSheet(`<div class="eyebrow">${esc(ex(W.items[k].exId).n)} · série ${f.j+1}</div><h2>${auto?'Objectif atteint ! 💪':'Temps réalisé'}</h2>
+ <p class="mut" style="margin:0">${auto?'C’est bon pour ce temps ? Tu peux aussi continuer : le chrono tourne, touche « Terminé » quand tu t’arrêtes.':'C’est bon pour ce temps ? Sinon écris le temps tenu (ex. 24 pour 24 secondes, 130 pour 1:30).'}</p>
+ <div class="form" style="margin-top:12px"><label>Temps tenu<input id="ef-t" inputmode="numeric" value="${fmtT(v)}" style="font:800 28px var(--f-disp);text-align:center"></label></div>
+ <p class="mut" style="font-size:13px;margin:8px 0 0">${(()=>{const g=W.items[k].ss?ssGroup(W.items,W.items[k].ss):null;return g&&g[g.length-1]!==k})()?'Superset : tu enchaînes ensuite l’exercice suivant, sans repos.':W.items[k].rest>0?'Ensuite : repos de '+fmtRest(W.items[k].rest)+'.':'Pas de repos prévu sur cet exercice.'}</p>`,
+ `${auto?'<button class="btn" data-a="close">Je continue</button>':'<button class="btn" data-a="effCancel">Annuler la série</button>'}<button class="btn pri" data-a="effOk">Valider</button>`)}
 function renderRest(){
- renderLive();let el=$('#restbar');
+ renderEff();renderLive();let el=$('#restbar');
  if(!W||!W.rest){if(el)el.remove();return}
  const left=Math.max(0,Math.ceil((W.rest.end-Date.now())/1000));
  if(!el){el=document.createElement('div');el.id='restbar';el.className='restbar';document.body.appendChild(el)}
@@ -3430,6 +3519,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function tick(){
  if(!W)return;const t=fmtT(elapsed(W)/1000);document.querySelectorAll('[data-clock]').forEach(e=>e.textContent=t);
  const eb=$('[data-eta]');if(eb&&(!tick.n||++tick.n%5===0||!eb.innerHTML)){tick.n=tick.n||1;eb.innerHTML=wkEta()} /* toutes les 5 s : léger pour les vieux iPad */document.querySelectorAll('[data-clock2]').forEach(e=>e.textContent=hms(elapsed(W)));
+ if(W.eff)effTick();
  if(W.rest){const left=Math.ceil((W.rest.end-Date.now())/1000);if(left<=0){W.rest=null;saveW();if(document.hidden)notif('Repos terminé ⏱','C’est reparti : série suivante ! 💪');if(!cueOn)sndPlay(sndCfg().k,true);cueOn=false;cueNodes=[];renderRest();if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}else{const r=$('[data-rest]');if(r)r.textContent=fmtT(left);const b=$('#restbar .bar');if(b)b.style.width=100*left/W.rest.total+'%'}}
 }
 setInterval(tick,500);
@@ -3583,6 +3673,20 @@ const A={
  isets:el=>{const d=curDay(),i=d.items[+el.dataset.k];i.sets=Math.max(1,Math.min(20,i.sets+ +el.dataset.v));touchCfg();render()},
  imove:el=>{const d=curDay(),k=+el.dataset.k,t=k+ +el.dataset.v;if(t<0||t>=d.items.length)return;[d.items[k],d.items[t]]=[d.items[t],d.items[k]];touchCfg();render()},
  idel:el=>{const d=curDay();d.items.splice(+el.dataset.k,1);touchCfg();render()},
+ /* Programme : changer complètement un exercice choisi par erreur (séries, repos et note gardés) */
+ iswap:el=>openPicker('day',+el.dataset.k),
+ myProgs:()=>go('programs',{cat:'perso'}),
+ /* Chrono libre */
+ chGo:el=>{if(CHR)return;audio();const s=chList()[+el.dataset.i];CHR={end:Date.now()+s*1000,total:s,ls:null};CHT=setInterval(chTick,250);
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{chLock=l}).catch(()=>{})}catch(e){}render();chTick()},
+ chStop:()=>chEnd(false),
+ chSer:()=>openSheet(chSerBody()),
+ chAdd:el=>{chSetN(chN()+ +el.dataset.v);closeSheet();render()},
+ chReset:()=>{chSetN(0);closeSheet();render();toast('Séries remises à zéro')},
+ chEdit:el=>{const i=+el.dataset.i;openSheet(`<h2>Durée du chrono</h2><div class="form"><label>Durée (45 = 45 s, 130 = 1:30)<input id="ch-t" inputmode="numeric" value="${fmtT(chList()[i])}" style="font:800 28px var(--f-disp);text-align:center"></label></div><div class="chips wrap" style="margin-top:12px">${[10,15,20,30,40,60,75,90,120,150,240,300,420,900].map(v=>`<button class="chip" data-a="chPick" data-v="${v}">${chLbl(v)}</button>`).join('')}</div>`,`<button class="btn" data-a="chDef" data-i="${i}">Par défaut</button><button class="btn pri" data-a="chOk" data-i="${i}">Enregistrer</button>`)},
+ chPick:el=>{const t=$('#ch-t');if(t)t.value=fmtT(+el.dataset.v)},
+ chOk:el=>{const t=$('#ch-t'),v=t?digitsToSec(t.value):null;if(!v){toast('Saisis une durée');return}const L=chList();L[+el.dataset.i]=Math.min(v,5999);LS.set('jefit.chronos',L);closeSheet();render()},
+ chDef:el=>{const L=chList(),i=+el.dataset.i;L[i]=CH_DEF[i];LS.set('jefit.chronos',L);closeSheet();render()},
  picker:el=>openPicker(el.dataset.m),
  pk:el=>{const id=el.dataset.e;if(PK.replace!=null)PK.sel=[id];else PK.sel.includes(id)?PK.sel=PK.sel.filter(x=>x!==id):PK.sel.push(id);refreshPicker()},
  pkMore:()=>{PK.lim=(PK.lim||60)+120;refreshPicker()},
@@ -3592,7 +3696,10 @@ const A={
  libg:el=>{view.lg=el.dataset.g;view.lm=el.dataset.mu||'all';view.lim=60;const y=scrollY;render();scrollTo(0,y)},
  pkAdd:()=>{if(!PK.sel.length)return;
   if(PK.mode==='sx'){sxReplace(PK.sid,PK.replace,PK.sel[0]);closeSheet();return}
-  if(PK.mode==='day'){const d=curDay();PK.sel.forEach(id=>{const e=ex(id);d.items.push(it(id,3,{reps:e.t==='weight'||e.t==='bw'?10:null,time:e.t==='time'?30:null,dist:e.t.startsWith('dist')?100:null,rest:e.t==='time'?60:90}))});touchCfg()}
+  if(PK.mode==='day'&&PK.replace!=null){const d=curDay(),i=d&&d.items[PK.replace];if(i){const a=PK.sel[0],t=ex(a).t;i.exId=a;
+    if(t==='time'){if(!i.time)i.time=30;i.reps=null}else if(t==='weight'||t==='bw'){if(!i.reps)i.reps=10;i.time=null}else if(t.startsWith('dist')&&!i.dist)i.dist=100;
+    if(t==='bw'||t==='time')i.kg=null;touchCfg();toast('Exercice changé : '+ex(a).n)}}
+  else if(PK.mode==='day'){const d=curDay();PK.sel.forEach(id=>{const e=ex(id);d.items.push(it(id,3,{reps:e.t==='weight'||e.t==='bw'?10:null,time:e.t==='time'?30:null,dist:e.t.startsWith('dist')?100:null,rest:e.t==='time'?60:90}))});touchCfg()}
   else if(PK.replace!=null){const i=W.items[PK.replace];i.exId=PK.sel[0];i.target={};i.sets.forEach(s=>{s.kg=s.reps=s.time=s.dist=null;s.done=false});saveW()}
   else{PK.sel.forEach(id=>W.items.push(mkItem(id)));saveW()}
   closeSheet();render();if(PK.mode==='wk'&&PK.replace==null){const el=$('#ex'+(W.items.length-1));el&&el.scrollIntoView({behavior:'smooth',block:'center'})}},
@@ -3668,6 +3775,8 @@ const A={
  /* séance */
  pause:()=>{if(W.pausedAt){W.pausedMs+=Date.now()-W.pausedAt;W.pausedAt=null}else W.pausedAt=Date.now();saveW();render()},
  check:el=>{audio();const k=+el.dataset.k,j=+el.dataset.j,item=W.items[k],s=item.sets[j];
+  /* Exercice au temps : le bouton lance d'abord le chrono d'effort ; la série est validée à la fin (effOk) */
+  if(!s.done&&ex(item.exId).t==='time'&&!el.dataset.ok){effStart(k,j);return}
   if(!s.done){fillFromPh(item,j);const cols=TYPES[ex(item.exId).t].cols;if(cols.every(c=>s[c]==null)){toast('Saisissez une valeur pour valider');return}s.done=true;
    /* Record : la série bat tout l'historique et les autres séries du jour */
    const tt=ex(item.exId).t,sc=setScore(tt,s),hist=bestScore(item.exId);
@@ -3696,11 +3805,18 @@ const A={
   saveW();closeSheet();render();renderRest();restCue()},
  restAdj:el=>{if(!W.rest)return;W.rest.end+= +el.dataset.v*1000;W.rest.total=Math.max(W.rest.total,Math.ceil((W.rest.end-Date.now())/1000));saveW();tick();restCue()},
  restSkip:()=>{W.rest=null;saveW();renderRest();restCue()},
+ /* chrono d'effort (exercices au temps) */
+ effStop:()=>{if(!W||!W.eff)return;const f=W.eff;f.stop=Math.max(Date.now(),f.start);saveW();renderEff();effAsk()},
+ effAsk:()=>effAsk(),
+ effCancel:()=>{if(!W)return;W.eff=null;saveW();closeSheet();renderEff()},
+ effOk:()=>{if(!W||!W.eff)return;const i=$('#ef-t'),k=effIdx(),f=W.eff;let v=i?digitsToSec(i.value):null;if(v==null)v=Math.floor(effSecs());
+  W.eff=null;saveW();closeSheet();renderEff();if(k<0||!W.items[k].sets[f.j])return;
+  W.items[k].sets[f.j].time=v;A.check({dataset:{k:String(k),j:String(f.j),ok:'1'}})},
  sndPick:()=>openSnd(false),
  sndSet:el=>{const c=sndCfg();c.k=el.dataset.v;LS.set('jefit.snd',c);sndPlay(c.k,true);$('#sheet .sb').innerHTML=sndBody(sndStart);if(view.name==='workout'||view.name==='settings')render()},
  sndAsk:el=>{const c=sndCfg();c.ask=el.checked;LS.set('jefit.snd',c)},
  sndTest:()=>{const k=sndCfg().k;audio();if(!AC)return;const t=AC.currentTime+.05;[0,1,2].forEach(i=>sndPlay(k,false,t+i));sndPlay(k,true,t+3)},
- exMenu:el=>{const k=+el.dataset.k;openSheet(`<h2>${esc(ex(W.items[k].exId).n)}</h2><div><button class="mi" data-a="exNote" data-k="${k}">${ic('note')}Ajouter une note</button><button class="mi" data-a="exInfo" data-e="${W.items[k].exId}">${ic('chart')}Voir la progression</button><button class="mi" data-a="exReplace" data-k="${k}">${ic('swap')}Remplacer l’exercice</button>${W.items[k].ss?`<button class="mi" data-a="ssOff" data-k="${k}">${ic('cross')}Retirer du superset</button>`:''}${W.items.length>1?`<button class="mi" data-a="ssPick" data-k="${k}">${ic('swap')}${W.items[k].ss?'Ajouter un exercice au superset':'Créer un superset avec…'}</button>`:''}<button class="mi" data-a="exOrder">${ic('list')}Réorganiser les exercices</button><button class="mi dng" data-a="exDel" data-k="${k}">${ic('trash')}Retirer de la séance</button></div>`)},
+ exMenu:el=>{const k=+el.dataset.k;openSheet(`<h2>${esc(ex(W.items[k].exId).n)}</h2><div><button class="mi" data-a="exNote" data-k="${k}">${ic('note')}Ajouter une note</button><button class="mi" data-a="exInfo" data-e="${W.items[k].exId}">${ic('chart')}Voir la progression</button><button class="mi" data-a="exReplace" data-k="${k}">${ic('swap')}Changer d’exercice (erreur ou remplacement)</button>${W.items[k].ss?`<button class="mi" data-a="ssOff" data-k="${k}">${ic('cross')}Retirer du superset</button>`:''}${W.items.length>1?`<button class="mi" data-a="ssPick" data-k="${k}">${ic('swap')}${W.items[k].ss?'Ajouter un exercice au superset':'Créer un superset avec…'}</button>`:''}<button class="mi" data-a="exOrder">${ic('list')}Réorganiser les exercices</button><button class="mi dng" data-a="exDel" data-k="${k}">${ic('trash')}Retirer de la séance</button></div>`)},
  exNote:el=>{W.items[+el.dataset.k].showNote=true;saveW();closeSheet();render();const t=$('#nt'+el.dataset.k);t&&t.focus()},
  exReplace:el=>{closeSheet();setTimeout(()=>openPicker('wk',+el.dataset.k),260)},
  sxSwap:el=>{const sid=view.sid;openPicker('sx',+el.dataset.k);PK.sid=sid},
@@ -4154,7 +4270,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.2',APP_BUILD='02/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.4',APP_BUILD='04/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
