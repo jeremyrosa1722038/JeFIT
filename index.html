@@ -4302,7 +4302,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.9',APP_BUILD='06/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V8.0',APP_BUILD='06/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
@@ -4645,16 +4645,21 @@ let jfLogoUrl=null;
 function jfLogoPng(){if(jfLogoUrl)return jfLogoUrl;try{const k=3,cv=document.createElement('canvas');cv.width=162*k;cv.height=48*k;const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,cv.width,0);g.addColorStop(0,'#FFC21A');g.addColorStop(1,'#FF6A1A');cvLogo(c,0,0,k,g);jfLogoUrl=cv.toDataURL('image/png')}catch(e){jfLogoUrl=''}return jfLogoUrl}
 window.JF={sbOn,sbLinked,sbCfg,sbToken,close:jrClose,logo:jfLogoPng,mly:()=>S.mly||'',setMly:v=>{if((S.mly||'')!==v){S.mly=v;touchCfg()}},uid:()=>(LS.get('jefit.sbs',{})||{}).uid,name:()=>(ACC.get()||{}).name||''};
 /* Exécuté DANS JeRIDE, en tout premier : emprunte le Bluetooth de JeFIT si le cadre n'en a pas (Bluefy sur iPad/iPhone) */
+/* Bluefy ajoute aussi son Bluetooth dans le cadre, mais n'y renvoie jamais les réponses (la liste s'ouvre,
+   le choix du vélo n'arrive pas) : on utilise donc TOUJOURS celui de la page principale quand elle en a un. */
 function jrBle(){
- try{var P=window.parent;if(P&&P!==window&&!navigator.bluetooth&&P.navigator&&P.navigator.bluetooth){
-  try{Object.defineProperty(navigator,'bluetooth',{value:P.navigator.bluetooth,configurable:true})}catch(e){}
-  if(!navigator.bluetooth)try{window.navigator.__proto__.bluetooth=P.navigator.bluetooth}catch(e){}}}catch(e){}
+ window.__bleSrc=navigator.bluetooth?'cadre':'aucun';
+ try{var P=window.parent,B=P&&P!==window&&P.navigator&&P.navigator.bluetooth;if(B&&navigator.bluetooth!==B){
+  try{Object.defineProperty(navigator,'bluetooth',{value:B,configurable:true})}catch(e){}
+  if(navigator.bluetooth!==B)try{Object.defineProperty(Object.getPrototypeOf(navigator),'bluetooth',{get:function(){return B},configurable:true})}catch(e){}
+  if(navigator.bluetooth===B)window.__bleSrc='JeFIT (page principale)'}}catch(e){}
 }
 /* Exécuté DANS JeRIDE : bouton retour, synchro via le compte JeFIT, import des anciennes sorties */
 function jrBridge(){
  const P=window.parent&&window.parent!==window&&window.parent.JF;if(!P)return;
  const byId=id=>document.getElementById(id);
  try{hideSplash()}catch(e){}
+ try{log('Bluetooth utilisé : '+(window.__bleSrc||'?'))}catch(e){}
  /* Bouton « ← JeFIT » dans la barre du haut de JeRIDE */
  const top=document.querySelector('.app .top');
  if(top){const b=document.createElement('button');b.className='chip';b.style.cssText='font-weight:800;gap:6px;display:inline-flex;align-items:center';const lg=P.logo&&P.logo();
