@@ -558,12 +558,12 @@ table.sets-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 .qopt .chips{flex-wrap:wrap}
 @media (max-width:767px){.navb{font-size:10px}.navb svg{width:23px;height:23px}}
 /* JeRIDE plein écran + animation d'entrée */
-#jr{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:none;background:#0A0E16;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#jr{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:none;overflow:hidden;background:#0A0E16;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #jr.on{display:block}html.jr-on,html.jr-on body{overflow:hidden}
 #jr iframe{width:100%;height:100%;border:0;display:block;background:#0A0E16;opacity:0;transition:opacity .4s}
 #jr.ready iframe{opacity:1}
 .jrs{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#3a1c06 0%,#0A0E16 62%);transition:opacity .5s,transform .5s}
-#jr.ready .jrs{opacity:0;transform:scale(1.08);pointer-events:none}
+#jr.ready .jrs{opacity:0;transform:scale(.96);pointer-events:none}
 .jrs img{width:min(300px,64vw);animation:jrIn 1s cubic-bezier(.2,.9,.25,1.15) both;filter:drop-shadow(0 12px 40px rgba(255,120,20,.35))}
 .jrs .ln{position:absolute;left:0;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#FFB21A 70%,#FF6A1A);animation:jrLn 1.1s cubic-bezier(.3,.6,.3,1) both;opacity:0}
 .jrs .tg{font:900 15px var(--f-disp);letter-spacing:.42em;text-transform:uppercase;color:#FFB35C;animation:jrUp .5s .75s both}
@@ -577,7 +577,7 @@ table.sets-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 @keyframes jrBar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.jrs *{animation-duration:1ms!important;animation-delay:0s!important}}
 .jfback{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 45%,#3a1c06 0%,#0A0E16 62%);animation:jfbIn .3s ease-out both;transition:opacity .45s,transform .45s}
-.jfback.out{opacity:0;transform:scale(1.06)}
+.jfback.out{opacity:0;transform:scale(.97)}
 .jfback .jfb-logo{width:min(320px,70vw);height:auto;animation:jfbLogo .8s cubic-bezier(.2,.9,.25,1.15) both;filter:drop-shadow(0 12px 40px rgba(255,120,20,.35))}
 .jfback .ln{position:absolute;right:0;height:4px;border-radius:4px;background:linear-gradient(270deg,transparent,#FFB21A 70%,#FF6A1A);animation:jfbLn 1s cubic-bezier(.3,.6,.3,1) both;opacity:0}
 .jfback .tg{font:900 15px var(--f-disp);letter-spacing:.42em;text-transform:uppercase;color:#FFB35C;animation:jrUp .45s .45s both}
@@ -591,7 +591,7 @@ table.sets-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 @media (max-width:420px){.srow{grid-template-columns:38px minmax(0,1fr) repeat(var(--n),minmax(54px,72px)) 46px;gap:5px;padding-left:8px;padding-right:8px}.srow .ck{width:44px}.kpi .v{font-size:20px}}
 /* ---------- Intro : apparition du logo lettre par lettre ---------- */
 #splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:radial-gradient(70% 50% at 50% 46%,#1A2340 0%,#0C1220 60%,#070B14 100%);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,transform .6s ease;cursor:pointer;overflow:hidden}
-#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash.out{opacity:0;transform:scale(.97);pointer-events:none}
 #splash::before{content:"";position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,138,30,.22),transparent 65%);opacity:0;transform:scale(.6)}
 #splash.go::before{animation:spHalo 1.6s .9s ease-out forwards}
 .spw{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -4299,7 +4299,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V7.7',APP_BUILD='06/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V7.8',APP_BUILD='06/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
@@ -4625,7 +4625,9 @@ function jrOpen(tab,rid){
  const minT=reduceMotion()?300:first?2000:1100;
  /* Pourcentage de chargement : avance jusqu'à 90 % pendant le chargement, 100 % quand JeRIDE est prêt */
  const pct=()=>{const k=Math.min(1,(Date.now()-t0)/minT),v=jrLoaded?Math.round(90+10*k):Math.round(90*(1-Math.pow(1-k,2)));const b=d.querySelector('.jrpct'),i=d.querySelector('.jrbar');if(b)b.textContent=Math.min(100,v);if(i)i.style.width=Math.min(100,v)+'%'};
- const wait=()=>{if(!d.classList.contains('on'))return;pct();if(jrLoaded&&Date.now()-t0>=minT){d.classList.add('ready');try{const w=jrFrame.contentWindow;w.focus();if(tab){const b=w.document.querySelector('.tabs button[data-v="'+tab+'"]');if(b)b.click()}if(rid!=null&&w.showSess)setTimeout(()=>{try{w.showSess(isNaN(+rid)?rid:+rid)}catch(e){}},250)}catch(e){}}else setTimeout(wait,120)};wait();
+ const wait=()=>{if(!d.classList.contains('on'))return;pct();if(jrLoaded&&Date.now()-t0>=minT){d.classList.add('ready');
+  /* l'écran de chargement (agrandi pour sa sortie) est retiré : sinon il dépasse de l'écran et iPad/iPhone dézooment la page (bande blanche) */
+  setTimeout(()=>{const s=d.querySelector('.jrs');if(s&&d.classList.contains('ready'))s.remove()},600);try{const w=jrFrame.contentWindow;w.focus();if(tab){const b=w.document.querySelector('.tabs button[data-v="'+tab+'"]');if(b)b.click()}if(rid!=null&&w.showSess)setTimeout(()=>{try{w.showSess(isNaN(+rid)?rid:+rid)}catch(e){}},250)}catch(e){}}else setTimeout(wait,120)};wait();
 }
 /* Retour vers JeFIT : petite cinématique avec le logo JeFIT qui arrive par la droite */
 function jrClose(){const d=$('#jr');if(!d||!d.classList.contains('on'))return;
