@@ -1,0 +1,657 @@
+﻿IMAGES DES EXERCICES JeFIT
+==========================
+Une image posée ici remplace le dessin calculé de l'exercice, partout dans l'appli
+(listes, séance, fiche de l'exercice). Si le fichier manque, le dessin revient tout seul.
+
+Nom du fichier = identifiant de l'exercice (colonne de gauche ci-dessous) + extension.
+Exemple : bench.png pour « Développé couché (barre) ».
+Formats : png (de préférence, fond transparent), jpg, webp ou svg.
+Format conseillé : carré (512 x 512), le corps entier bien centré, avec un peu de marge
+(les miniatures sont rondes : les coins sont coupés).
+
+Chaque image doit aussi être déclarée dans index.html (const EX_IMG) : Claude s'en charge.
+
+Identifiant	Nom	Muscles
+bench	Développé couché (barre)	pecs,bras
+incline	Développé incliné (haltères)	pecs,epaules
+fly	Écarté poulie vis-à-vis	pecs
+pecdeck	Pec deck (machine)	pecs
+dips	Dips	pecs,bras
+pushdown	Extension triceps à la poulie	bras
+skull	Barre au front	bras
+ohp	Développé militaire (barre)	epaules,bras
+dbpress	Développé épaules (haltères)	epaules
+latraise	Élévations latérales	epaules
+reardelt	Oiseau (élévations postérieures)	epaules,dos
+deadlift	Soulevé de terre	dos,jambes,lombaires
+row	Rowing barre	dos,bras
+pulldown	Tirage vertical (poulie)	dos,bras
+seatedrow	Tirage horizontal assis	dos
+pullup	Tractions pronation	dos,bras
+chinup	Tractions supination	dos,bras
+curl	Curl biceps (haltères)	bras
+hammer	Curl marteau	bras
+squat	Squat (barre)	jambes,lombaires
+legpress	Presse à cuisses	jambes
+lunge	Fentes (haltères)	jambes
+rdl	Soulevé de terre jambes tendues	jambes,lombaires
+hipthrust	Hip thrust	jambes
+legcurl	Leg curl allongé	jambes
+legext	Leg extension	jambes
+calf	Mollets debout	mollets
+crunch	Crunch	abdos
+plank	Gainage planche	abdos
+legraise	Relevés de jambes suspendu	abdos
+run	Course à pied	jambes,mollets
+ski	SkiErg	dos,bras
+sledpush	Sled Push	jambes,pecs
+sledpull	Sled Pull	dos,bras
+bbj	Burpee Broad Jumps	jambes,pecs
+rowerg	Rameur	dos,jambes
+farmers	Farmers Carry	bras,abdos
+sbl	Sandbag Lunges	jambes
+wallball	Wall Balls	jambes,epaules
+burpee	Burpees	jambes,pecs
+lafA1	A1 · Pompes surélevées	pecs,bras
+lafA2	A2 · Pompes serrées surélevées	bras,pecs
+lafA3	A3 · Pompes (variante du niveau 2)	pecs,bras
+lafB	B · Tractions supination, pieds sur une chaise	dos,bras
+lafB1	B1 · Tractions supination	dos,bras
+lafC	C · Élévations latérales	epaules
+lafD	D · Élévations frontales	epaules
+lafE	E · Élévations postérieures	epaules,dos
+lafF	F · Squats	jambes
+lafG	G · Mollets debout	mollets
+lafH	H · Abdominaux	abdos
+lafI	I · Lombaires	lombaires
+pushup	Pompes	pecs,bras
+diamond	Pompes diamant	bras,pecs
+australian	Australian rows	dos,bras
+airsquat	Squats poids du corps	jambes
+muscleup	Muscle-up	dos,bras,pecs
+hspu	Pompes en équilibre (HSPU)	epaules,bras
+handstand	Équilibre sur les mains	epaules,abdos
+pike	Pompes piquées (pike)	epaules,bras
+pistol	Pistol squat	jambes
+lsit	L-sit	abdos,bras
+frontlever	Front lever	dos,abdos
+hollow	Hollow body	abdos
+jumprope	Corde à sauter	mollets,jambes
+jrdouble	Double unders	mollets,epaules
+jrhigh	Corde : montées de genoux	jambes
+jrnone	Sauts sans corde (corde imaginaire)	mollets
+jralt	Corde : pieds alternés (footing)	mollets,jambes
+jrboxer	Corde : pas du boxeur	mollets
+jrside	Corde : sauts latéraux	mollets,jambes
+jrcross	Corde : croisés (criss-cross)	mollets,epaules
+jrsingle	Corde : sur un pied	mollets
+russian	Russian twist	abdos
+mountain	Mountain climbers	abdos,jambes
+sideplank	Gainage latéral	abdos
+bicycle	Crunch bicyclette	abdos
+vups	V-ups	abdos
+legraisefloor	Relevés de jambes au sol	abdos
+deadbug	Dead bug	abdos
+dbbench	Développé couché (haltères)	pecs,bras
+declinepush	Pompes pieds surélevés	pecs,epaules
+dbrow	Rowing haltère un bras	dos,bras
+doorrow	Tirage serviette à la porte	dos,bras
+ytw	Y-T-W allongé	epaules,dos
+superman	Superman	lombaires,dos
+facepull	Face pull (poulie)	epaules,dos
+goblet	Goblet squat	jambes
+dbrdl	Soulevé de terre jambes tendues (haltères)	jambes,lombaires
+bwlunge	Fentes alternées poids du corps	jambes
+stepup	Step-up sur banc	jambes
+hipbridge	Pont fessier	jambes
+wallsit	Chaise contre le mur	jambes
+boxjump	Box jumps	jambes,mollets
+kbswing	Kettlebell swing	jambes,lombaires,epaules
+thruster	Thrusters (haltères)	jambes,epaules
+jumpingjack	Jumping jacks	mollets,epaules
+flutter	Battements de jambes	abdos
+reversecrunch	Crunch inversé	abdos
+plankshoulder	Planche touches d’épaules	abdos,epaules
+barcurl	Curl barre	bras
+conccurl	Curl concentré	bras
+inclinecurl	Curl incliné (haltères)	bras
+cablecurl	Curl à la poulie	bras
+ohtricep	Extension triceps au-dessus de la tête	bras
+kickback	Kickback triceps	bras
+closebench	Développé couché prise serrée	bras,pecs
+tbarrow	Rowing T-bar	dos,bras
+pullover	Pull-over (haltère)	dos,pecs
+shrug	Shrugs (haltères)	epaules,dos
+backext	Extensions lombaires	lombaires
+birddog	Bird dog	lombaires,abdos
+cablecrunch	Crunch à la poulie	abdos
+abwheel	Roue abdominale	abdos
+dbfly	Écarté couché (haltères)	pecs
+arnold	Arnold press	epaules
+uprow	Rowing menton (haltères)	epaules
+bulgarian	Fente bulgare	jambes
+sumo	Squat sumo (haltère)	jambes
+glutekick	Kickback fessier au sol	jambes
+hacksquat	Hack squat (machine)	jambes
+chestpress	Chest press (machine)	pecs,bras
+shoulderpress	Shoulder press (machine)	epaules
+LA	A · Pompes au sol	pecs,bras,epaules
+LA1	A1 · Pompes mains écartées sur deux chaises	pecs,bras,epaules
+LA2	A2 · Pompes déclinées mains écartées	pecs,epaules,bras
+LA3	A3 · Pompes inclinées serrées (support 45 cm)	pecs,bras
+LA4	A4 · Pompes inclinées serrées (support 35 cm)	pecs,bras
+LA5	A5 · Pompes inclinées serrées (support 25 cm)	pecs,bras
+LA6	A6 · Pompes serrées mains et pieds à même hauteur	pecs,bras
+LA7	A7 · Pompes sur chaises, mains largeur d’épaules	pecs,bras,epaules
+LA8	A8 · Pompes profondes entre deux chaises	pecs
+LA9	A9 · Pompes pieds surélevés, mains serrées sur support bas	bras,pecs,epaules
+LA10	A10 · Pompes déclinées en avancée	epaules,pecs,bras
+LA11	A11 · Pompes déclinées en arc entre deux chaises	epaules,pecs,bras
+LA12	A12 · Pompes déclinées serrées	pecs,bras,epaules
+LB	B · Dips entre deux chaises	pecs,epaules,bras
+LB1	B1 · Demi-dips	pecs,epaules,bras
+LB2	B2 · Dips partiels rapides	pecs,epaules
+LC	C · Tractions supination	dos,bras
+LC1	C1 · Tractions : demi-descente	dos,bras
+LC2	C2 · Tractions partielles rapides	dos,bras
+LC3	C3 · Tractions aux 2/3	dos,bras
+LC4	C4 · Tirage horizontal sous une table	dos,bras
+LC5	C5 · Tirage horizontal (barre entre deux chaises)	dos,bras
+LC6	C6 · Tirage horizontal pieds surélevés	dos,bras
+LC7	C7 · Tirage horizontal prise large	dos
+LC8	C8 · Tirage horizontal prise large (plus dur)	dos
+LC9	C9 · Tirage horizontal prise large (expert)	dos
+LD	D · Dips entre deux chaises, pieds en appui	bras
+LE	E · Quart de squat sur une jambe (cadre de porte)	jambes
+LE1	E1 · Demi-squat sur une jambe (cadre de porte)	jambes
+LE2	E2 · Squat complet sur une jambe (cadre de porte)	jambes
+LE3	E3 · Squat une jambe partiel rapide	jambes
+LE5	E5 · Fente latérale tenue	jambes
+LE6	E6 · Squat profond tenu	jambes
+LE7	E7 · Squat une jambe dos au mur (2/3)	jambes
+LF	F · Sauts enchaînés (squat jumps)	jambes,mollets
+LG	G · Crunch jambes repliées	abdos
+LH	H · Relevés de genoux suspendu	abdos
+LI	I · Tractions nuque prise large (partielles)	dos
+LI1	I1 · Tractions prise large, haut du mouvement	dos
+LI2	I2 · Tractions prise large complètes	dos
+LI3	I3 · Tractions prise serrée (barre courte)	dos,bras
+LI4	I4 · Tractions prise large devant	dos
+LI5	I5 · Tractions prise moyenne pronation	dos,bras
+LI6	I6 · Tirage horizontal prise large (barre basse)	dos
+LI7	I7 · Tractions prise large (largeur du dos)	dos
+LI8	I8 · Tirage horizontal entre deux chaises	dos
+LJ	J · Pompes piquées (épaules)	epaules,pecs
+LJ1	J1 · Pompes piquées mains rapprochées	epaules,pecs
+LJ2	J2 · Pompes piquées sur les poings	epaules,pecs
+LJ3	J3 · Pompes piquées serrées sur les poings	epaules,pecs
+LK	K · Extensions triceps au sol	bras
+LK1	K1 · Extensions triceps sur une table	bras
+LK2	K2 · Extensions triceps contre un mur	bras
+LK3	K3 · Extensions triceps à une barre basse	bras
+LL	L · Pompes plongeantes près du sol	pecs,epaules,bras
+LM	M · Extensions lombaires sur support	lombaires
+LN	N · Obliques sur le côté, pieds bloqués	abdos
+LO	O · Relevés de buste complets	abdos
+LP	P · Crunch pieds au sol	abdos
+LQ	Q · Pompes sur un bras assistées	epaules,bras,pecs
+LQ1	Q1 · Pompes sur un bras (jambes écartées)	epaules,bras,pecs
+LQ2	Q2 · Pompes sur un bras (stricte)	epaules,bras,pecs
+LR	R · Haussements d’épaules en appui	epaules
+LS	S · Renforcement du cou (sur chaise)	epaules
+LT	T · Rotation du buste avec bâton	abdos
+LU	U · Étirement de la colonne (enroulé)	abdos,lombaires
+LV	V · Étirement de la taille au sol	abdos,lombaires
+LW	W · Mollets sur une jambe	mollets
+LY	Y · Cou allongé sur le côté	epaules
+LZ	Z · Pont (souplesse de la colonne)	lombaires
+ohtri2	Extension triceps assis, haltère au-dessus de la tête (2 mains)	bras
+ohtri1	Extension triceps assis, haltère au-dessus de la tête (1 main)	bras
+benchdips	Dips sur chaise / banc	bras,pecs
+ropepush	Extension triceps à la corde (poulie)	bras
+ohcable	Extension triceps au-dessus de la tête (poulie)	bras
+dbskull	Extension couchée (haltères)	bras
+revpush	Extension triceps prise inversée (poulie)	bras
+preacher	Curl pupitre (Larry Scott)	bras
+revcurl	Curl inversé (prise pronation)	bras
+zottman	Curl Zottman	bras
+curl21	Curl 21 (barre)	bras
+spidercurl	Spider curl (banc incliné)	bras
+wristcurl	Curl poignets (avant-bras)	bras
+inclinebb	Développé incliné (barre)	pecs,epaules
+declinebench	Développé décliné (barre)	pecs,bras
+inclinefly	Écarté incliné (haltères)	pecs
+lowfly	Écarté poulie basse (haut des pecs)	pecs
+squeeze	Squeeze press (haltères)	pecs,bras
+widepush	Pompes prise large	pecs
+archer	Pompes archer	pecs,bras
+clappush	Pompes claquées	pecs,bras
+kneepush	Pompes sur les genoux	pecs,bras
+closepull	Tirage vertical prise serrée	dos,bras
+straightarm	Pull-over poulie bras tendus	dos
+pendlay	Rowing Pendlay	dos,bras
+chestrow	Rowing buste appuyé (haltères)	dos,bras
+rackpull	Rack pull	dos,lombaires
+goodmorning	Good morning	lombaires,jambes
+neutralpull	Tractions prise neutre	dos,bras
+negpull	Tractions négatives (descente lente)	dos,bras
+bandpull	Tractions assistées (élastique)	dos,bras
+scappull	Tractions scapulaires	dos
+cablelat	Élévation latérale à la poulie	epaules
+frontraise	Élévations frontales (haltères)	epaules
+pushpress	Push press (barre)	epaules,jambes
+landmine	Landmine press	epaules,pecs
+revpecdeck	Oiseau à la machine (reverse pec deck)	epaules,dos
+bandapart	Écartés élastique (band pull-apart)	epaules,dos
+wallwalk	Wall walk	epaules,abdos
+frontsquat	Squat avant (barre)	jambes,abdos
+jumpsquat	Squats sautés	jambes,mollets
+revlunge	Fentes arrière (haltères)	jambes
+walklunge	Fentes marchées (haltères)	jambes
+splitsquat	Fente statique (split squat)	jambes
+cossack	Squat cosaque	jambes
+sissy	Sissy squat	jambes
+seatedlegcurl	Leg curl assis	jambes
+adductor	Adducteurs (machine)	jambes
+abductor	Abducteurs (machine)	jambes
+nordic	Nordic curl (ischios)	jambes
+singlerdl	Soulevé de terre une jambe (haltère)	jambes,lombaires
+singlebridge	Pont fessier une jambe	jambes
+seatedcalf	Mollets assis	mollets
+singlecalf	Mollets debout sur une jambe	mollets
+skater	Skater jumps (sauts latéraux)	jambes,mollets
+situp	Sit-up	abdos
+toetouch	Crunch touche-pieds (jambes en l’air)	abdos
+heeltouch	Touches de talons (obliques)	abdos
+sidecrunch	Crunch oblique	abdos
+scissor	Ciseaux	abdos
+windshield	Essuie-glaces	abdos
+kneeraise	Relevés de genoux suspendu	abdos
+toesbar	Toes to bar	abdos,dos
+dragonflag	Dragon flag	abdos
+hollowrock	Hollow rock	abdos
+plankjack	Planche jacks	abdos
+plankupdown	Planche dynamique (up-down)	abdos,bras
+rkcplank	Planche RKC (contraction max)	abdos
+sideplankdip	Gainage latéral avec descente de hanche	abdos
+copenhagen	Gainage Copenhague	abdos,jambes
+pallof	Pallof press (poulie / élastique)	abdos
+woodchop	Bûcheron à la poulie (wood chop)	abdos,epaules
+bearcrawl	Bear crawl (marche de l’ours)	abdos,epaules
+standcrunch	Crunch debout genou-coude	abdos
+crossclimber	Mountain climbers croisés	abdos
+assault	Assault bike / vélo	jambes
+dbsnatch	Snatch haltère	epaules,jambes
+devilpress	Devil press (haltères)	epaules,jambes,pecs
+sbclean	Sandbag clean	dos,jambes
+goblunge	Fentes goblet (kettlebell)	jambes
+shuttle	Navettes (shuttle run)	jambes
+sprawl	Sprawls	jambes,abdos
+boxover	Box step-overs	jambes
+burpeebox	Burpee box jump	jambes,pecs
+highknees	Montées de genoux	jambes
+buttkick	Talons-fesses	jambes
+wbhold	Gainage ballon (wall ball hold)	jambes,epaules
+sledpushh	Sled push lourd	jambes,pecs
+rowsprint	Rameur sprint	dos,jambes
+skisprint	SkiErg sprint	dos,bras
+seatcurl	Curl biceps assis sur banc (haltères)	bras
+seathammer	Curl marteau assis sur banc	bras
+preacherdb	Curl pupitre un bras (haltère)	bras
+preacherez	Curl pupitre barre EZ	bras
+preachermac	Curl biceps à la machine (pupitre)	bras
+inclinehammer	Curl marteau incliné (banc)	bras
+dragcurl	Drag curl (barre)	bras
+crosshammer	Curl marteau croisé	bras
+bayesian	Curl Bayesian (poulie basse, derrière soi)	bras
+tpush	Pompes en T (rotation)	pecs,epaules,abdos
+splitjump	Fentes sautées	jambes
+tuckjump	Sauts genoux-poitrine	jambes,abdos
+starjump	Sauts en étoile (star jumps)	jambes,epaules
+squatthrust	Squat thrust (burpee sans pompe)	jambes,abdos
+inchworm	Inchworm (chenille)	abdos,epaules
+sidelunge	Fentes latérales	jambes
+jrsprint	Corde : sprint	mollets,jambes
+mcgill	Curl-up McGill (dos protégé)	abdos
+hundred	Le cent (Pilates)	abdos
+rollup	Roll-up (Pilates)	abdos
+legcircle	Cercles de jambes (Pilates)	abdos
+wcrunch	Crunch lesté (disque / haltère)	abdos
+sidebend	Flexion latérale (haltère)	abdos
+plankreach	Planche bras tendu alterné	abdos,epaules
+archhold	Superman tenu (arch hold)	lombaires
+jackknife	Jackknife (portefeuille)	abdos
+frogcrunch	Crunch papillon (butterfly sit-up)	abdos
+x-aerobie	Aérobie	jambes
+x-around-the-world	Around The World	pecs
+x-squat-une-jambe-assiste	Squat Une Jambe Assisté	jambes
+x-extension-dos-machine	Extension Dos (Machine)	lombaires
+x-extension-dos-hyperextension-lestee	Extension Dos (Hyperextension Lestée)	lombaires
+x-slam-ball	Slam Ball	jambes,pecs
+x-corde-ondulatoire	Corde Ondulatoire	jambes
+x-curl-poignets-derriere-le-dos-barre	Curl Poignets derrière le Dos (Barre)	bras
+x-squat-a-la-ceinture-machine	Squat à la ceinture (machine)	jambes
+x-developpe-couche-prise-large-barre	Développé Couché - Prise Large (Barre)	pecs
+x-developpe-couche-poulie	Développé Couché (Poulie)	pecs
+x-developpe-couche-machine-smith	Développé Couché (Machine Smith)	pecs
+x-rowing-penche-elastique	Rowing Penché (Élastique)	dos
+x-rowing-penche-haltere	Rowing Penché (Haltère)	dos
+x-rowing-penche-machine-smith	Rowing Penché (Machine Smith)	dos
+x-curl-biceps-suspension	Curl Biceps (Suspension)	bras
+x-curl-biceps-barre-ez	Curl Biceps (Barre EZ)	bras
+x-crunchs-velo-jambes-surelevees	Crunchs Vélo Jambes Surélevées	abdos
+x-box-squat-barre	Box Squat (Barre)	jambes
+x-boxe	Boxe	jambes
+x-split-squat-bulgare-barre	Split Squat Bulgare (Barre)	jambes
+x-burpee-par-dessus-la-barre	Burpee par-dessus la Barre	jambes,pecs
+x-pull-through-poulie	Pull Through (Poulie)	jambes
+x-rotation-buste-poulie-bas-vers-haut	Rotation Buste Poulie (Bas vers Haut)	abdos
+x-extension-mollets-machine	Extension Mollets (Machine)	mollets
+x-presse-mollets-machine	Presse Mollets (Machine)	mollets
+x-dips-pectoraux-assiste	Dips Pectoraux (Assisté)	pecs
+x-dips-pectoraux-leste	Dips Pectoraux (Lesté)	pecs
+x-ecarte-elastique	Écarté (Élastique)	pecs
+x-ecarte-machine	Écarté (Machine)	pecs
+x-ecarte-suspension	Écarté (Suspension)	pecs
+x-developpe-pectoraux-elastique	Développé Pectoraux (Élastique)	pecs
+x-oiseau-buste-appuye-haltere	Oiseau Buste Appuyé (Haltère)	epaules
+x-rowing-barre-t-buste-appuye	Rowing Barre T Buste Appuyé	dos
+x-elevation-en-y-sur-banc-incline-haltere	Élévation en Y sur Banc Incliné (Haltère)	epaules
+x-traction-supination-assiste	Traction Supination (Assisté)	dos
+x-tractions-supination-leste	Tractions Supination (Lesté)	dos
+x-clamshell	Clamshell	jambes
+x-epaule	Épaulé	jambes,pecs
+x-epaule-jete	Épaulé-jeté	jambes,pecs
+x-epaule-developpe	Épaulé-développé	jambes,pecs
+x-tirage-d-epaule	Tirage d'Épaulé	jambes,pecs
+x-escalade	Escalade	jambes
+x-crunch-machine	Crunch (Machine)	abdos
+x-fentes-croisees-haltere	Fentes Croisées (Haltère)	jambes
+x-cyclisme	Cyclisme	jambes
+x-dead-hang	Dead Hang	dos
+x-souleve-de-terre-elastique	Soulevé de Terre (Élastique)	jambes
+x-souleve-de-terre-haltere	Soulevé de Terre (Haltère)	jambes
+x-souleve-de-terre-machine-smith	Soulevé de Terre (Machine Smith)	jambes
+x-souleve-de-terre-barre-hex	Soulevé de Terre (Barre Hex)	jambes
+x-souleve-de-terre-tirage-haut	Soulevé de Terre Tirage Haut	jambes,pecs
+x-developpe-couche-decline-haltere	Développé Couché Décliné (Haltère)	pecs
+x-developpe-couche-decline-machine	Développé Couché Décliné (Machine)	pecs
+x-developpe-couche-decline-machine-smith	Développé Couché Décliné (Machine Smith)	pecs
+x-ecarte-decline-haltere	Écarté Décliné (Haltère)	pecs
+x-crunch-decline	Crunch Décliné	abdos
+x-crunch-decline-leste	Crunch Décliné (Lesté)	abdos
+x-chien-tete-en-bas	Chien Tête en Bas	jambes,pecs
+x-dragonfly	Dragonfly	abdos
+x-developpe-serre-haltere	Développé Serré Haltère	pecs
+x-coude-genou	Coude-Genou	abdos
+x-velo-elliptique	Vélo Elliptique	jambes
+x-developpe-couche-pieds-releves-barre	Développé couché pieds relevés (barre)	pecs
+x-fire-hydrants	Fire Hydrants	jambes
+x-developpe-au-sol-barre	Développé au Sol (Barre)	pecs
+x-developpe-au-sol-haltere	Développé au Sol (Haltère)	pecs
+x-dips-triceps-au-sol	Dips Triceps au Sol	bras
+x-sauts-de-grenouille	Sauts de Grenouille	jambes
+x-frog-pumps-haltere	Frog Pumps (Haltère)	jambes
+x-front-lever-raise	Front Lever Raise	jambes,pecs
+x-elevation-frontale-elastique	Élévation Frontale (Élastique)	epaules
+x-elevation-frontale-barre	Élévation Frontale (Barre)	epaules
+x-elevation-frontale-poulie	Élévation Frontale (Poulie)	epaules
+x-elevation-frontale-suspension	Élévation Frontale (Suspension)	epaules
+x-squat-complet	Squat Complet	jambes
+x-glute-ham-raise	Glute Ham Raise	jambes
+x-kickbacks-fessier-machine	Kickbacks Fessier (Machine)	jambes
+x-rowing-gorille-kettlebell	Rowing Gorille (Kettlebell)	dos
+x-hack-squat	Hack Squat	jambes
+x-curl-marteau-elastique	Curl Marteau (Élastique)	bras
+x-curl-marteau-poulie	Curl Marteau (Poulie)	bras
+x-epaule-en-suspension	Épaulé en Suspension	jambes,pecs
+x-arrache-en-suspension	Arraché en Suspension	jambes,pecs
+x-montees-de-genoux-sautees	Montées de Genoux Sautées	jambes,pecs
+x-hiit	HIIT	jambes
+x-randonnee	Randonnée	jambes
+x-abduction-hanche-poulie	Abduction Hanche (Poulie)	jambes
+x-adduction-hanche-poulie	Adduction Hanche (Poulie)	jambes
+x-releve-de-bassin	Relevé de Bassin	jambes
+x-releve-de-bassin-haltere	Relevé de Bassin (Haltère)	jambes
+x-releve-de-bassin-machine	Relevé de Bassin (Machine)	jambes
+x-releve-de-bassin-machine-smith	Relevé de Bassin (Machine Smith)	jambes
+x-developpe-couche-incline-machine-smith	Développé Couché Incliné (Machine Smith)	pecs
+x-chest-press-incline-machine	Chest Press Incliné (Machine)	pecs
+x-pompes-inclinees	Pompes Inclinées	pecs
+x-chest-press-convergent-machine	Chest Press Convergent (Machine)	pecs
+x-tirage-haut-machine-convergente	Tirage Haut Machine Convergente	dos
+x-tirage-bas-iso-lateral	Tirage bas iso-latéral	dos
+x-tirage-machine-convergente	Tirage Machine Convergente	dos
+x-jack-knife-suspension	Jack Knife (Suspension)	abdos
+x-developpe-jm-barre	Développé JM (barre)	bras
+x-jump-shrug	Jump Shrug	jambes,pecs
+x-around-the-world-kettlebell	Around the World (Kettlebell)	epaules
+x-epaule-kettlebell	Épaulé Kettlebell	jambes,pecs
+x-curl-kettlebell	Curl Kettlebell	bras
+x-goblet-squat-kettlebell	Goblet Squat Kettlebell	jambes
+x-halo-kettlebell	Halo (Kettlebell)	epaules
+x-tirage-haut-kettlebell	Tirage Haut Kettlebell	jambes,pecs
+x-developpe-epaules-kettlebell	Développé Épaules Kettlebell	epaules
+x-arrache-kettlebell	Arraché Kettlebell	jambes,pecs
+x-releve-turc-kettlebell	Relevé Turc Kettlebell	jambes,pecs
+x-kipping-pull-up	Kipping Pull Up	dos
+x-releve-de-genoux-barres-paralleles	Relevé de Genoux Barres Parallèles	abdos
+x-tirage-a-genoux-elastique	Tirage à Genoux (Élastique)	dos
+x-rotation-180-barre-t	Rotation 180° (Barre T)	abdos
+x-rowing-landmine-barre	Rowing Landmine (Barre)	dos
+x-squat-developpe-barre-t	Squat Développé (Barre T)	jambes,pecs
+x-tirage-poitrine-elastique	Tirage Poitrine (Élastique)	dos
+x-tirage-poitrine-machine	Tirage Poitrine (Machine)	dos
+x-marche-laterale-bande-elastique	Marche Latérale Bande Élastique	jambes
+x-box-jump-lateral	Box Jump Latéral	jambes
+x-releves-de-jambe-lateraux	Relevés de Jambe Latéraux	jambes
+x-elevation-laterale-elastique	Élévation Latérale (Élastique)	epaules
+x-elevation-laterale-machine	Élévation Latérale (Machine)	epaules
+x-squat-lateral	Squat Latéral	jambes
+x-presse-a-cuisses-horizontale	Presse à Cuisses Horizontale	jambes
+x-releve-de-jambe-barres-paralleles	Relevé de Jambe Barres Parallèles	abdos
+x-rowing-bas-suspension	Rowing Bas (Suspension)	dos
+x-fentes-barre	Fentes (Barre)	jambes
+x-releve-de-genoux-allonge	Relevé de Genoux Allongé	abdos
+x-flexions-du-cou-en-position-couchee	Flexions du cou en position couchée	epaules
+x-flexion-du-cou-en-position-couchee-leste	Flexion du Cou en Position Couchée (Lesté)	epaules
+x-extension-du-cou-en-position-couchee	Extension du cou en position couchée	epaules
+x-extension-du-cou-en-position-couchee-leste	Extension du Cou en Position Couchée (Lesté)	epaules
+x-meadow-rows-barre	Meadow Rows (Barre)	dos
+x-pompes-a-une-main	Pompes à Une Main	pecs
+x-curl-vis-a-vis-poulie	Curl Vis-à-vis (Poulie)	bras
+x-fentes-avec-haltere-au-dessus-de-la-tete	Fentes avec Haltère Au-dessus de la Tête	jambes
+x-elevation-de-disque-au-dessus-de-la-tete	Élévation de disque au-dessus de la tête	epaules
+x-developpe-militaire-machine-smith	Développé Militaire (Machine Smith)	epaules
+x-overhead-squat	Overhead Squat	jambes,pecs
+x-pont-fessier-partiel-barre	Pont fessier partiel (barre)	jambes
+x-squat-avec-pause-barre	Squat avec pause (barre)	jambes
+x-squat-pendulaire-machine	Squat pendulaire (machine)	jambes
+x-pilates	Pilates	jambes,pecs
+x-pompes-planche	Pompes Planche	pecs
+x-curl-disque	Curl Disque	bras
+x-elevation-disque-frontale	Élévation Disque Frontale	epaules
+x-developpe-debout-disque	Développé Debout Disque	pecs
+x-serrage-de-disques-svend-press	Serrage de Disques (Svend Press)	pecs
+x-power-clean	Power Clean	jambes,pecs
+x-arrache-en-puissance	Arraché en Puissance	jambes,pecs
+x-press-under	Press Under	jambes,pecs
+x-traction-assistee	Traction (Assistée)	dos
+x-tractions-leste	Tractions (Lesté)	dos
+x-pull-over-machine	Pull-Over (Machine)	dos
+x-pompes-prise-serree	Pompes - Prise Serrée	pecs
+x-pompes-leste	Pompes (Lesté)	pecs
+x-oiseau-poulie	Oiseau (Poulie)	epaules
+x-coup-de-pied-arriere-machine	Coup de pied arrière (machine)	jambes
+x-velo-couche	Vélo Couché	jambes
+x-renegade-row-haltere	Renegade Row (Haltère)	dos
+x-curl-inverse-poulie	Curl Inversé (Poulie)	bras
+x-curl-inverse-haltere	Curl Inversé (Haltère)	bras
+x-oiseau-un-bras-poulie	Oiseau Un Bras (Poulie)	epaules
+x-curl-concentre-prise-inversee	Curl Concentré Prise Inversée	bras
+x-tirage-poitrine-prise-inversee-poulie	Tirage Poitrine Prise Inversée (Poulie)	dos
+x-hyperextension-inversee	Hyperextension Inversée	jambes
+x-fentes-inversees	Fentes Inversées	jambes
+x-fentes-inversees-barre	Fentes Inversées (Barre)	jambes
+x-planche-inversee	Planche Inversée	abdos
+x-curl-poignets-inverse-haltere	Curl Poignets Inversé (Haltère)	bras
+x-dips-anneaux	Dips Anneaux	pecs
+x-traction-aux-anneaux	Traction aux anneaux	dos
+x-pompes-aux-anneaux	Pompes aux Anneaux	pecs
+x-souleve-de-terre-roumain-machine-smith	Soulevé de Terre Roumain (Machine Smith)	jambes
+x-curl-poulie-basse-corde	Curl Poulie Basse Corde	bras
+x-tirage-corde-bras-tendus	Tirage Corde Bras Tendus	dos
+x-rotation-russe-leste	Rotation Russe (Lesté)	abdos
+x-seal-row-barre	Seal Row (Barre)	dos
+x-seal-row-haltere	Seal Row (Haltère)	dos
+x-rowing-poulie-assis-prise-large	Rowing Poulie Assis - Prise Large	dos
+x-rowing-poulie-assis-prise-en-v	Rowing Poulie Assis - Prise en V	dos
+x-ecartes-a-la-poulie-assis	Écartés à la poulie assis	pecs
+x-dips-assis-machine	Dips Assis (Machine)	bras
+x-elevation-laterale-assis-haltere	Élévation Latérale Assis (Haltère)	epaules
+x-developpe-militaire-assis-barre	Développé Militaire Assis (Barre)	epaules
+x-developpe-militaire-assis-haltere	Développé Militaire Assis (Haltère)	epaules
+x-rowing-assis-machine	Rowing Assis (Machine)	dos
+x-extension-triceps-assis	Extension Triceps Assis	bras
+x-curl-poignets-assis-barre	Curl Poignets Assis (Barre)	bras
+x-extension-poignets-assis-barre	Extension Poignets Assis (Barre)	bras
+x-developpe-epaules-machine-a-disques	Développé Épaules (Machine à Disques)	epaules
+x-shrug-barre	Shrug (Barre)	epaules
+x-shrug-poulie	Shrug (Poulie)	epaules
+x-shrug-machine	Shrug (Machine)	epaules
+x-shrug-machine-smith	Shrug (Machine Smith)	epaules
+x-flexion-laterale	Flexion Latérale	abdos
+x-ecarte-poulie-un-bras	Écarté Poulie Un Bras	pecs
+x-rowing-un-bras-poulie	Rowing Un Bras Poulie	dos
+x-curl-un-bras-poulie	Curl Un Bras (Poulie)	bras
+x-extension-barre-t-un-bras-barre	Extension Barre T Un Bras (Barre)	epaules
+x-tirage-poitrine-un-bras	Tirage Poitrine Un Bras	dos
+x-extension-triceps-un-bras-poulie	Extension Triceps Un Bras (Poulie)	bras
+x-extensions-une-jambe	Extensions Une Jambe	jambes
+x-releve-de-bassin-une-jambe	Relevé de Bassin Une Jambe	jambes
+x-releve-de-bassin-une-jambe-haltere	Relevé de Bassin Une Jambe (Haltère)	jambes
+x-presse-a-cuisses-une-jambe	Presse à Cuisses Une Jambe	jambes
+x-souleve-de-terre-roumain-une-jambe-barre	Soulevé de Terre Roumain Une Jambe (Barre)	jambes
+x-extension-mollet-debout-une-jambe-barre	Extension Mollet Debout Une Jambe (Barre)	mollets
+x-extension-mollet-debout-une-jambe-haltere	Extension Mollet Debout Une Jambe (Haltère)	mollets
+x-extension-mollet-debout-une-jambe-machine	Extension Mollet Debout Une Jambe (Machine)	mollets
+x-sissy-squat-leste	Sissy Squat (Lesté)	jambes
+x-sit-up-leste	Sit Up (Lesté)	abdos
+x-patinage	Patinage	jambes
+x-ski	Ski	jambes
+x-arrache	Arraché	jambes,pecs
+x-snowboard	Snowboard	jambes
+x-curl-araignee-barre	Curl Araignée (Barre)	bras
+x-spiderman	Spiderman	abdos
+x-spinning	Spinning	jambes
+x-jete-fendu	Jeté Fendu	jambes,pecs
+x-sprint	Sprint	jambes
+x-squat-elastique	Squat (Élastique)	jambes
+x-squat-haltere	Squat (Haltère)	jambes
+x-squat-machine	Squat (Machine)	jambes
+x-squat-machine-smith	Squat (Machine Smith)	jambes
+x-squat-suspension	Squat (Suspension)	jambes
+x-squat-row	Squat Row	jambes,pecs
+x-escaliers-etages	Escaliers (Étages)	jambes
+x-escaliers-marches	Escaliers (Marches)	jambes
+x-kickbacks-poulie	Kickbacks Poulie	jambes
+x-extension-mollets-debout-barre	Extension Mollets Debout (Barre)	mollets
+x-extension-mollets-debout-haltere	Extension Mollets Debout (Haltère)	mollets
+x-extension-mollets-debout-machine	Extension Mollets Debout (Machine)	mollets
+x-extension-mollets-debout-machine-smith	Extension Mollets Debout (Machine Smith)	mollets
+x-leg-curl-debout	Leg Curl Debout	jambes
+x-elevation-en-y-debout-poulie	Élévation en Y Debout (Poulie)	epaules
+x-tractions-sternum-gironda	Tractions Sternum (Gironda)	dos
+x-stretching	Stretching	
+x-marche-de-la-valise-haltere	Marche de la Valise (Haltère)	jambes,pecs
+x-souleve-de-terre-sumo	Soulevé de Terre Sumo	jambes
+x-squat-sumo	Squat Sumo	jambes
+x-squat-sumo-barre	Squat Sumo (Barre)	jambes
+x-squat-sumo-kettlebell	Squat Sumo (Kettlebell)	jambes
+x-natation	Natation	jambes
+x-thruster-barre	Thruster (Barre)	jambes,pecs
+x-thruster-kettlebell	Thruster (Kettlebell)	jambes,pecs
+x-rotation-buste	Rotation Buste	abdos
+x-tapis-de-course	Tapis de Course	jambes
+x-dips-triceps	Dips Triceps	bras
+x-dips-triceps-assiste	Dips Triceps (Assisté)	bras
+x-dips-triceps-leste	Dips Triceps (Lesté)	bras
+x-extension-triceps-barre	Extension Triceps (Barre)	bras
+x-extension-triceps-machine	Extension Triceps (Machine)	bras
+x-extension-triceps-suspension	Extension Triceps (Suspension)	bras
+x-kickback-triceps-poulie	Kickback Triceps (Poulie)	bras
+x-rowing-debout-barre	Rowing Debout (Barre)	epaules
+x-rowing-debout-poulie	Rowing Debout (Poulie)	epaules
+x-traction-verticale-machine	Traction verticale (machine)	dos
+x-curl-du-serveur-haltere	Curl du serveur (haltère)	bras
+x-marche	Marche	jambes
+x-fentes-marchees	Fentes Marchées	jambes
+x-echauffement	Échauffement	jambes,pecs
+x-tractions-larges	Tractions Larges	dos
+x-extension-triceps-coudes-ecartes-haltere	Extension triceps coudes écartés (haltère)	bras
+x-rouleau-de-poignet	Rouleau de Poignet	bras
+x-yoga	Yoga	jambes,pecs
+x-zercher-squat	Zercher Squat	jambes
+pmpsoas	Étirement du psoas et des ischio-jambiers	jambes
+pmadduct	Étirement des adducteurs en fente latérale	jambes
+pmglute4	Étirement des fessiers, cheville sur genou	jambes
+pmcobra	Étirement des abdominaux (cobra)	abdos
+pmtwist	Étirement de la hanche et du bas du dos (torsion assise)	lombaires,jambes
+pmquad	Étirement du quadriceps (allongé sur le côté)	jambes
+pmshould	Étirement du dos et de l’épaule (bras croisé)	epaules,dos
+pmitband	Étirement de la bandelette ilio-tibiale	jambes
+pmhamact	Étirement actif des ischio-jambiers (allongé)	jambes
+pmlegpressw	Presse à cuisses pointes de pieds vers l’extérieur	jambes
+pmballtuck	Flexion des hanches sur Swiss ball	abdos,epaules
+pmcableabd	Abduction des bras à la poulie haute (bras tendus)	epaules,dos
+pmtowelfly	Écarté en appui sur serviette (au sol)	pecs,epaules
+pmextrot	Rotation latérale du bras allongé (haltère)	epaules
+pmscaption	Élévation antéro-latérale pouces vers le bas	epaules
+pmvacuum	Transverses de l’abdomen (ventre rentré sur ballon)	abdos
+pmsuperalt	Extension bras et jambe opposés à plat ventre	lombaires,dos
+pmdbplankt	Planche latérale bras tendus avec haltères	abdos,epaules
+pmproprio	Élévation proprioceptive sur une jambe (ballon lesté)	jambes,lombaires
+kbswing1	Swing un bras (kettlebell)	jambes,lombaires,epaules
+kbchop	Bûcheron (kettlebell)	abdos,epaules
+kbwindmill	Moulin à vent / windmill (kettlebell)	abdos,epaules
+kbatlas	Atlas swing (kettlebell)	jambes,abdos,epaules
+kbsumohp	Tirage haut sumo (kettlebell)	epaules,jambes
+kbsprow	Rowing en planche latérale (kettlebell)	dos,abdos
+kbdefpush	Pompes en déficit sur kettlebells	pecs,bras
+kbpress	Développé couché au sol (kettlebell)	pecs,bras
+kbpullover	Pull-over (kettlebell)	dos,pecs
+kbtricep	Extension triceps au-dessus de la tête (kettlebell)	bras
+kblatraise	Élévations latérales (kettlebell)	epaules
+kbfrontraise	Élévation frontale (kettlebell)	epaules
+kbsidebend	Flexion latérale (kettlebell)	abdos
+kbsidewinder	Sidewinder (kettlebell)	jambes,abdos
+kbhalftgu	Demi relevé turc (kettlebell)	abdos,epaules
+kbohsitup	Sit-up kettlebell au-dessus de la tête	abdos,epaules
+kbrussian	Russian twist (kettlebell)	abdos
+kbsideplank	Gainage latéral kettlebell levé	abdos,epaules
+kbfig8	Huit entre les jambes (kettlebell)	abdos,jambes
+kblegraise	Relevés de jambes avec kettlebell	abdos
+kbtorsotwist	Rotation du buste debout (kettlebell)	abdos
+kbrow	Rowing buste penché (kettlebell)	dos,bras
+kbrenegade	Renegade row (kettlebells)	dos,abdos,bras
+kbdeadlift	Soulevé de terre (kettlebell)	jambes,lombaires,dos
+kbsldl	Soulevé de terre une jambe (kettlebell)	jambes,lombaires
+kblungepass	Fentes avec passage sous la jambe (kettlebell)	jambes,abdos
+kbsquatflip	Squat avec retournement (kettlebell)	jambes,bras
+kbohsquat	Squat kettlebell au-dessus de la tête	jambes,epaules,abdos
+kbjerk	Jerk (kettlebell)	epaules,jambes,bras
+kbbentpress	Bent press (kettlebell)	epaules,abdos
+kbohrevlunge	Fente arrière kettlebell au-dessus de la tête	jambes,epaules,abdos
+kbpistolbox	Pistol squat sur box (kettlebell)	jambes
+kbcossack	Squat cosaque (kettlebell)	jambes
+kbsots	Sots press (kettlebell)	epaules,jambes,abdos
+kbdecksquat	Deck squat (kettlebell)	jambes,abdos
+kbunevenpush	Pompes décalées (une main sur kettlebell)	pecs,bras,abdos
+kbburpeejump	Burpee saut par-dessus le kettlebell	jambes,pecs
+kbohkneel	Genou-debout kettlebell au-dessus de la tête	jambes,epaules,abdos
+kbbottomsup	Épaulé cloche à l’envers (bottoms up)	epaules,bras,jambes
+kbcleanpress	Épaulé-développé (kettlebell)	epaules,jambes,bras
+kbcleansqpress	Épaulé, squat et développé (kettlebell)	jambes,epaules,bras
+kbsidelungeclean	Fente latérale et épaulé (kettlebell)	jambes,epaules
+kbslclean	Épaulé sur une jambe (kettlebell)	jambes,epaules,abdos
+sprint	Sprints (course)	jambes,mollets

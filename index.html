@@ -172,6 +172,8 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .fig .sh{fill:var(--fg);opacity:.08} .fig .fl{stroke:var(--line);stroke-width:2} .fig .ball{fill:var(--warm)}
 .thumb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--card) 0 55%,var(--soft) 100%);border:1.5px solid var(--line);flex:none;display:grid;place-items:center;overflow:hidden}
 .thumb .fig{width:50px;height:50px}
+/* Image d'exercice (img/exercices) : remplit la pastille ronde ; en grand, garde ses proportions */
+img.exi{display:block;object-fit:contain}.thumb img.exi{width:100%;height:100%;object-fit:cover}.ex-hero .pic img.exi,.tpfig img.exi{width:100%;height:auto;max-width:300px;border-radius:12px}
 .thumb.lg{width:64px;height:64px}.thumb.lg .fig{width:60px;height:60px}
 .strip{display:flex;margin:12px 0 4px}
 /* Mode clair : le rond était blanc sur carte blanche → fond gris clair et bordure plus marquée */
@@ -1886,7 +1888,13 @@ let pqT=null,moreIO=null;function watchMore(){try{if(!('IntersectionObserver' in
 const grpMuscles=(list,g)=>[...new Set(list.filter(e=>exCls(e)[0]===g).map(e=>exCls(e)[1]))].sort((a,b)=>a.localeCompare(b,'fr'));
 /* Dessins mis en cache : une pose + des muscles = toujours le même SVG, calculé une seule fois */
 const FIGC=new Map();const figC=(pose,m)=>{const k=pose+'|'+(m||[]).join(',');let v=FIGC.get(k);if(!v){v=fig(pose,m);FIGC.set(k,v)}return v};
-const picto=(id,cls='')=>{const e=ex(id);return `<span class="thumb ${cls}">${figC(e.pose,e.m)}</span>`};
+/* Images d'exercices faites à la main (ex. Gemini) : fichier img/exercices/<id>.<ext>, déclaré ici (id:'png' | 'jpg' | 'webp' | 'svg').
+   Un exercice listé ici montre son image partout à la place du dessin calculé ; si le fichier manque, le dessin revient. */
+const EX_IMG={};
+function exPic(id,cached){const e=ex(id),t=EX_IMG[id],f=cached?figC(e.pose,e.m):fig(e.pose,e.m);
+ return t?`<img class="fig exi" src="img/exercices/${encodeURIComponent(id)}.${t}" alt="" decoding="async" onerror="this.outerHTML=EXFIG(this)" data-p="${esc(e.pose)}" data-m="${esc((e.m||[]).join(','))}">`:f}
+function EXFIG(im){try{return figC(im.getAttribute('data-p'),(im.getAttribute('data-m')||'').split(',').filter(Boolean))}catch(e){return ''}}
+const picto=(id,cls='')=>`<span class="thumb ${cls}">${exPic(id,true)}</span>`;
 
 /* ---------- Méthode Lafay : 13 niveaux ---------- */
 /* X(code, séries, reps (0 = max), repos entre séries, options) — options : after (repos après l'exercice), tip, side (par jambe/côté),
@@ -3312,7 +3320,7 @@ VIEWS.exercise=()=>{
  const pts=en.map(x=>({t:x.t,v:M[2](x.sets),sid:x.sid})).filter(p=>p.v!=null&&isFinite(p.v));
  const recs=ms.map(m=>{let best=null;en.forEach(x=>{const v=m[2](x.sets);if(v==null||!isFinite(v))return;if(!best||(m[4]?v<best.v:v>best.v))best={v,t:x.t}});return {m,best}});
  return `<div class="top"><button class="btn backb" data-a="back">${ic('back')}Retour</button><div class="acts">${e.custom?`<button class="btn sm dng" data-a="delEx" data-e="${e.id}">${ic('trash')}Supprimer</button>`:''}</div></div>
- <div class="ex-hero"><div class="pic">${fig(e.pose,e.m)}</div><div style="min-width:0">
+ <div class="ex-hero"><div class="pic">${exPic(e.id)}</div><div style="min-width:0">
   <div class="eyebrow">${e.m.map(m=>MUS[m]).join(' · ')} · ${TYPES[e.t].n}</div><h1 style="margin:6px 0 ${DESC[e.id]?8:16}px">${esc(e.n)}</h1>
   ${e.custom?`<div style="margin:0 0 16px"><div class="mut" style="font-size:13px;font-weight:700;margin-bottom:6px">Comment il se fait ?</div><div class="chips wrap">${T_CH.map(([k,l])=>`<button class="chip ${e.t===k?'on':''}" data-a="exT" data-e="${e.id}" data-v="${k}">${l}</button>`).join('')}</div></div>`:''}
   ${DESC[e.id]?`<p style="margin:0 0 16px;line-height:1.55;max-width:68ch">${esc(DESC[e.id])}${PAGE[e.id]?` <span class="mut">(livre p. ${PAGE[e.id]})</span>`:''}</p>`:''}
@@ -4095,7 +4103,7 @@ function tpPaint(){const d=$('#tp');if(!d||!TP)return;const ph=TP.L[TP.i],p=TP.p
  <div class="tptop"><button class="ib" data-a="tpStop" aria-label="Arrêter">${ic('cross')}</button><b style="flex:1;text-align:center">${esc(p.n)}</b><span style="width:44px"></span></div>
  <div class="tphead">${head}</div>
  <div class="tpname">${ph.kind==='rest'?(s?'Ensuite : '+esc(s.n):'Dernier effort terminé'):esc(s.n)}</div>
- <div class="tpfig ${ph.kind==='rest'?'dim':''}">${e?fig(e.pose,e.m):''}</div>
+ <div class="tpfig ${ph.kind==='rest'?'dim':''}">${e?(e.id&&EX_IMG[e.id]?exPic(e.id):fig(e.pose,e.m)):''}</div>
  ${ph.kind==='ex'?`<div class="tpbeat one" id="tpbeat">1</div><div class="tpdir up" id="tpdir">${p.dir?'▲ '+p.dir[0]:''}</div><div class="tprep">Répétitions <b id="tprep">0</b>${ph.s.reps?' / '+ph.s.reps:''}</div>`:`<div class="tpbeat small" id="tpbeat"></div>`}
  <div class="tpclock" id="tpclock"></div>
  <div class="tptip">${s&&s.tip?esc(s.tip):''}</div>
@@ -4272,7 +4280,7 @@ Object.assign(A,{
  lafCap:el=>{S.lafay.cap[el.dataset.e]=+el.dataset.v;touchCfg();render();toast('Palier '+el.dataset.v)},
  lafVar:el=>{const c=el.dataset.c,ch=LCH[c],cur=lafCur({e:el.dataset.min,ch:c,min:el.dataset.min});openSheet(`<h2>Choisir la variante</h2><p class="mut" style="margin:0">Du plus facile au plus dur. L’app te propose automatiquement la suivante quand l’objectif est atteint.</p><div>${ch.filter(x=>ch.indexOf(x)>=ch.indexOf(el.dataset.min)).map(x=>`<button class="mi" data-a="lafVarSet" data-c="${c}" data-v="${x}">${picto('L'+x)}<span style="flex:1"><b>${x}</b> · ${esc(LN(x))}</span>${x===cur?ic('check'):''}</button>`).join('')}</div>`)},
  lafVarSet:el=>{S.lafay.v[el.dataset.c]=el.dataset.v;touchCfg();closeSheet();render()},
- lafEx:el=>{const c=el.dataset.e,e=ex('L'+c),p=lafPerf(c);openSheet(`<div style="display:flex;gap:14px;align-items:center"><span class="thumb lg">${fig(e.pose,e.m)}</span><div><div class="eyebrow">${e.m.map(m=>MUS[m]).join(' · ')}</div><h2 style="margin:4px 0 0">${c} · ${esc(LN(c))}</h2></div></div>
+ lafEx:el=>{const c=el.dataset.e,e=ex('L'+c),p=lafPerf(c);openSheet(`<div style="display:flex;gap:14px;align-items:center"><span class="thumb lg">${exPic('L'+c)}</span><div><div class="eyebrow">${e.m.map(m=>MUS[m]).join(' · ')}</div><h2 style="margin:4px 0 0">${c} · ${esc(LN(c))}</h2></div></div>
   <p style="margin:0;line-height:1.6">${esc(DESC['L'+c]||'')}</p><p class="mut" style="margin:0;font-size:13px">Détail et illustration : livre p. ${PAGE['L'+c]||'?'}.</p>
   ${p?`<div class="card" style="background:var(--soft);box-shadow:none"><div class="eyebrow">Dernière fois · ${DSHORT.format(p.t)}</div><div style="font:700 18px var(--f-disp);margin-top:4px">${perfTxt(p)}</div></div>`:''}`,`<button class="btn" data-a="close">Fermer</button><button class="btn pri" data-a="lafExProg" data-e="L${c}">${ic('chart')}Progression</button>`)},
  lafExProg:el=>{closeSheet();backStack.push({...view});go('exercise',{eid:el.dataset.e})},
