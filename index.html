@@ -305,7 +305,7 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .rwrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;align-items:center;margin-top:8px}
 @media (max-width:700px){.rwrap{grid-template-columns:1fr}}
 .radar{width:100%;height:auto;max-width:360px;margin:auto;display:block}
-/* iOS 12 ne connaît pas color-mix() : avec var() la règle devenait « fill » par défaut = noir. Ici fill + fill-opacity, compris partout */
+/* iOS 12 ne connaît pas color-mix : avec var() la règle devenait « fill » par défaut = noir. Ici fill + fill-opacity, compris partout */
 .radar .rg{fill:none;stroke:var(--line);stroke-width:1.2}.radar polygon.rg:nth-of-type(4){fill:var(--soft);fill-opacity:.5}
 /* Chiffres : un texte « halo » dessous + le texte jaune dessus (paint-order n'est pas appliqué par Safari 12 : le contour recouvrait le chiffre) */
 .radar .rl{font:800 16px var(--f-disp);fill:var(--fg)}.radar .rv{font:900 16px var(--f-disp);fill:#FFC21A}.radar .rvh{font:900 16px var(--f-disp);fill:var(--card);stroke:var(--card);stroke-width:5px;stroke-linejoin:round}.radar .rd{fill:#FFB21A;stroke:var(--card);stroke-width:2}
@@ -442,6 +442,8 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .chpm button+button{margin-left:12px}
 .chpm .pl{background:var(--gradv);color:var(--acc-ink)}
 .chpm button:disabled{opacity:.4}
+.chobj{display:flex;align-items:center;justify-content:center;margin:0 0 18px 70px;max-width:470px;font-weight:700;color:var(--mut)}
+.chobj .step{margin-left:12px;height:44px}.chobj .step button{width:46px;font-size:24px}.chobj .step button:disabled{opacity:.35}.chobj .step b{min-width:34px;font:900 20px var(--f-disp);color:var(--fg)}
 .chg{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;max-width:640px}
 .cht{position:relative;height:116px;border-radius:20px;background:var(--card);border:0;box-shadow:0 5px 0 rgba(0,0,0,.35);font:800 26px var(--f-disp);color:var(--fg);display:flex;align-items:center;justify-content:center;text-transform:uppercase;cursor:pointer;-webkit-user-select:none;user-select:none}
 .cht:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -2743,16 +2745,17 @@ function chSeries(){const n=chN(),tot=Math.max(chT(),n);let h=`<button class="cb
 function chRunHTML(){
  return `<div class="chrun"><div class="chring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="chgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient></defs><circle cx="100" cy="100" r="94" style="fill:var(--card)"/><circle id="chp" cx="100" cy="100" r="88" fill="none" stroke="url(#chgr)" stroke-width="12" stroke-linecap="butt" stroke-dasharray="${CH_C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="chc"><small>${chLbl(CHR.total)}</small><b id="chv"></b></div></div>
  <button class="btn pri chstop" data-a="chStop">Stop</button></div>`}
-VIEWS.chrono=()=>`<div class="top"><h1>Chrono</h1></div><div class="eyebrow">Séries terminées</div><div class="chs">${chSeries()}</div><div class="chpm"><button class="pl" data-a="chAdd" data-v="1" aria-label="Ajouter une série">+ Série</button><button data-a="chAdd" data-v="-1" aria-label="Retirer une série"${chN()?'':' disabled'}>− Série</button></div>`+
+VIEWS.chrono=()=>`<div class="top"><h1>Chrono</h1></div><div class="eyebrow">Séries terminées</div><div class="chs">${chSeries()}</div><div class="chpm"><button class="pl" data-a="chAdd" data-v="1" aria-label="Ajouter une série">+ Série</button><button data-a="chAdd" data-v="-1" aria-label="Retirer une série"${chN()?'':' disabled'}>− Série</button></div>
+ <div class="chobj"><span>Séries prévues</span><div class="step"><button data-a="chTgt" data-v="-1" aria-label="Une série prévue de moins"${chT()>1?'':' disabled'}>−</button><b>${chT()}</b><button data-a="chTgt" data-v="1" aria-label="Une série prévue de plus"${chT()<20?'':' disabled'}>+</button></div></div>`+
  (CHR?chRunHTML():`<div class="chg">${chList().map((s,i)=>`<div class="cht" data-a="chGo" data-i="${i}" role="button">${chLbl(s)}<button class="dots" data-a="chEdit" data-i="${i}" aria-label="Changer la durée">•••</button></div>`).join('')}</div>
- <p class="mut" style="font-size:13px;margin:16px 0 0;max-width:640px">Touche un chrono pour le lancer · « ••• » pour changer sa durée · « + Série » / « − Série » pour ajuster le compteur · ↻ pour remettre à zéro.</p>`);
+ <p class="mut" style="font-size:13px;margin:16px 0 0;max-width:640px">Touche un chrono pour le lancer · « ••• » pour changer sa durée · « + Série » / « − Série » pour ajuster le compteur · « Séries prévues » pour en mettre plus ou moins (6, 7, 8…) · ↻ pour remettre à zéro.</p>`);
 function chTick(){if(!CHR)return;const left=(CHR.end-Date.now())/1000,sec=Math.max(0,Math.ceil(left));
  const v=$('#chv'),p=$('#chp');if(v)v.textContent=sec<60?String(sec):fmtT(sec);if(p)p.setAttribute('stroke-dashoffset',String(CH_C*(1-Math.max(0,left)/CHR.total)));
  if(sec!==CHR.ls){CHR.ls=sec;const sk=sndCfg().k;if(sk!=='aucun'&&sec>0&&sec<=3)sndPlay(sk,false)}
  if(left<=0)chEnd(true)}
 function chEnd(done){clearInterval(CHT);CHT=null;CHR=null;try{chLock&&chLock.release()}catch(e){}chLock=null;
  if(done){const sk=sndCfg().k;if(sk!=='aucun')sndPlay(sk,true);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
-  chSetN(chN()+1);if(document.hidden)notif('Chrono terminé ⏱','Série '+chN()+' terminée 💪');toast('Série '+chN()+' terminée 💪')}
+  chSetN(chN()+1);if(document.hidden)notif('Chrono terminé ⏱','Série '+chN()+' terminée 💪');toast(chN()===chT()?'Objectif atteint : '+chT()+' séries 🎉':'Série '+chN()+' terminée 💪')}
  if(view.name==='chrono')render()}
 /* Écran allumé pendant le chrono ; le système relâche le verrou quand on quitte l'app : on le reprend au retour */
 function chWake(){try{if(CHR&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{chLock=l}).catch(()=>{})}catch(e){}}
@@ -3047,7 +3050,7 @@ function radarSVG(pc){const N=RAX.length,cx=160,cy=150,R=104,mx=Math.max(30,Math
  const lab=RAX.map((a,i)=>{const [x,y]=pt(i,R+24),an=Math.abs(x-cx)<8?'middle':x<cx?'end':'start';return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${an}" class="rl">${a}</text>`}).join('');
  /* Animation « génération » (SMIL, lancée par radarLoop toutes les minutes) : tout part du centre */
  const C0=`${cx},${cy}`,an=(attr,from,to)=>`<animate attributeName="${attr}" from="${from}" to="${to}" dur="1.3s" begin="indefinite" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1" fill="freeze"/>`;
- const dots=RAX.map((a,i)=>{const [x,y]=pt(i,R*pc[a]/mx);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pc[a]?5:3}" class="rd">${an('cx',cx,x.toFixed(1))}${an('cy',cy,y.toFixed(1))}</circle>${pc[a]?['rvh','rv'].map(c=>`<text x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="middle" class="${c}"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.7;1" dur="1.6s" begin="indefinite" fill="freeze"/>${pc[a]}%</text>`).join(''):''}`}).join('');
+ const dots=RAX.map((a,i)=>{const [x,y]=pt(i,R*pc[a]/mx);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pc[a]?5:3}" class="rd">${an('cx',cx,x.toFixed(1))}${an('cy',cy,y.toFixed(1))}</circle>${pc[a]?['rvh','rv'].map(c=>{const rr=R*pc[a]/mx,q=rr>R*.7?pt(i,rr-22):[x,y-10],qy=rr>R*.7?q[1]+5:q[1];return `<text x="${q[0].toFixed(1)}" y="${qy.toFixed(1)}" text-anchor="middle" class="${c}"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.7;1" dur="1.6s" begin="indefinite" fill="freeze"/>${pc[a]}%</text>`}).join(''):''}`}).join('');
  const sweep=`<g opacity="0"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-6}" stroke="#FFC21A" stroke-width="3" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="1.3s" begin="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.3s" begin="indefinite" fill="freeze"/></g>`;
  return `<svg viewBox="-48 0 416 300" class="radar" role="img" aria-label="Répartition musculaire"><defs><linearGradient id="rgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A" stop-opacity=".75"/><stop offset="1" stop-color="#FF6A1A" stop-opacity=".55"/></linearGradient></defs>${g}<polygon points="${poly}" fill="url(#rgf)" stroke="#FF8A1A" stroke-width="2.5" stroke-linejoin="round">${an('points',RAX.map(()=>C0).join(' '),poly)}</polygon>${dots}${lab}${sweep}</svg>`}
 /* Toutes les minutes : recalcule l'équilibre musculaire et rejoue la génération (seulement sur l'Accueil, sans fenêtre ouverte) */
@@ -3775,6 +3778,7 @@ const A={
  chStop:()=>chEnd(false),
  chSer:()=>openSheet(chSerBody()),
  chAdd:el=>{chSetN(chN()+ +el.dataset.v);closeSheet();render()},
+ chTgt:el=>{LS.set('jefit.chronoT',Math.max(1,Math.min(20,chT()+ +el.dataset.v)));render()},
  chReset:()=>{chSetN(0);closeSheet();render();toast('Séries remises à zéro')},
  chEdit:el=>{const i=+el.dataset.i;openSheet(`<h2>Durée du chrono</h2><div class="form"><label>Durée (45 = 45 s, 130 = 1:30)<input id="ch-t" inputmode="numeric" value="${fmtT(chList()[i])}" style="font:800 28px var(--f-disp);text-align:center"></label></div><div class="chips wrap" style="margin-top:12px">${[10,15,20,30,40,60,75,90,120,150,240,300,420,900].map(v=>`<button class="chip" data-a="chPick" data-v="${v}">${chLbl(v)}</button>`).join('')}</div>`,`<button class="btn" data-a="chDef" data-i="${i}">Par défaut</button><button class="btn pri" data-a="chOk" data-i="${i}">Enregistrer</button>`)},
  chPick:el=>{const t=$('#ch-t');if(t)t.value=fmtT(+el.dataset.v)},
@@ -4372,7 +4376,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V8.4',APP_BUILD='16/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V8.5',APP_BUILD='27/12/2026'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
