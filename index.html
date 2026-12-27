@@ -305,8 +305,11 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .rwrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;align-items:center;margin-top:8px}
 @media (max-width:700px){.rwrap{grid-template-columns:1fr}}
 .radar{width:100%;height:auto;max-width:360px;margin:auto;display:block}
-.radar .rg{fill:none;stroke:var(--line);stroke-width:1.2}.radar polygon.rg:nth-of-type(4){fill:color-mix(in srgb,var(--soft) 50%,transparent)}
-.radar .rl{font:800 16px var(--f-disp);fill:var(--fg)}.radar .rv{font:900 14px var(--f-disp);fill:#FFB21A;paint-order:stroke;stroke:var(--card);stroke-width:3px}.radar .rd{fill:#FFB21A;stroke:var(--card);stroke-width:2}
+/* iOS 12 ne connaît pas color-mix() : avec var() la règle devenait « fill » par défaut = noir. Ici fill + fill-opacity, compris partout */
+.radar .rg{fill:none;stroke:var(--line);stroke-width:1.2}.radar polygon.rg:nth-of-type(4){fill:var(--soft);fill-opacity:.5}
+/* Chiffres : un texte « halo » dessous + le texte jaune dessus (paint-order n'est pas appliqué par Safari 12 : le contour recouvrait le chiffre) */
+.radar .rl{font:800 16px var(--f-disp);fill:var(--fg)}.radar .rv{font:900 16px var(--f-disp);fill:#FFC21A}.radar .rvh{font:900 16px var(--f-disp);fill:var(--card);stroke:var(--card);stroke-width:5px;stroke-linejoin:round}.radar .rd{fill:#FFB21A;stroke:var(--card);stroke-width:2}
+.rpcs{display:flex;flex-wrap:wrap;justify-content:center;margin:10px 0 0}.rpc{display:inline-block;margin:0 3px 6px;padding:5px 10px;border-radius:999px;background:var(--soft);font:700 14px var(--f-body);color:var(--mut)}.rpc b{font:900 15px var(--f-disp);color:var(--fg);margin-left:4px}.rpc.on{color:var(--fg)}.rpc.on b{color:#FFB21A}
 .rseg{min-width:240px}.rseg button{height:36px;font-size:13px}
 .rtips{display:flex;flex-direction:column;gap:8px}.rtip{padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.4;background:var(--soft)}
 .rtip.warn{background:rgba(245,158,11,0.16);background:color-mix(in srgb,#F59E0B 16%,var(--card));color:var(--fg);border:1px solid rgba(245,158,11,0.45);border:1px solid color-mix(in srgb,#F59E0B 45%,transparent)}
@@ -420,6 +423,8 @@ a.chip{text-decoration:none}.chip.bike{background:var(--acc-soft);color:var(--ac
 .srow.done input{border-color:transparent}
 .restbar{position:fixed;z-index:25;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:0 max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
 @media (min-width:768px){.restbar{bottom:env(safe-area-inset-bottom,0px);padding:0 32px 18px}}
+/* La bande pleine largeur ne capte pas les touchers : seule la barre de repos elle-même (.in) réagit */
+.restbar{pointer-events:none}.restbar .in{pointer-events:auto}
 .restbar .in{max-width:640px;margin:0 auto;background:var(--soft2);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 .restbar .t{font:800 36px/1 var(--f-disp);font-variant-numeric:tabular-nums;flex:1}
 .restbar .t small{display:block;font:600 12px var(--f-body);opacity:.7;margin-bottom:3px}
@@ -2730,8 +2735,10 @@ let CHR=null,CHT=null,chLock=null;
 const chList=()=>{const L=LS.get('jefit.chronos',null);return Array.isArray(L)&&L.length===CH_DEF.length?L:CH_DEF.slice()};
 const chN=()=>+LS.get('jefit.chronoN',0)||0;
 const chSetN=n=>LS.set('jefit.chronoN',Math.max(0,n));
+/* Nombre de séries prévues (pastilles affichées) : 5 par défaut, réglable de 1 à 20 avec − / + */
+const chT=()=>Math.max(1,Math.min(20,+LS.get('jefit.chronoT',5)||5));
 const chLbl=s=>s<60?s+'s':Math.floor(s/60)+'min'+(s%60?' '+(s%60)+'s':'');
-function chSeries(){const n=chN(),tot=Math.max(5,n+2);let h=`<button class="cb rs" data-a="chReset" aria-label="Remettre les séries à zéro" title="Remettre à zéro">↻</button>`;
+function chSeries(){const n=chN(),tot=Math.max(chT(),n);let h=`<button class="cb rs" data-a="chReset" aria-label="Remettre les séries à zéro" title="Remettre à zéro">↻</button>`;
  for(let i=1;i<=tot;i++)h+=`<i class="cl ${i<=n?'on':''}"></i><button class="cb ${i<=n?'on':''}" data-a="chSer" aria-label="Séries">${i}</button>`;return h}
 function chRunHTML(){
  return `<div class="chrun"><div class="chring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="chgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient></defs><circle cx="100" cy="100" r="94" style="fill:var(--card)"/><circle id="chp" cx="100" cy="100" r="88" fill="none" stroke="url(#chgr)" stroke-width="12" stroke-linecap="butt" stroke-dasharray="${CH_C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><div class="chc"><small>${chLbl(CHR.total)}</small><b id="chv"></b></div></div>
@@ -3040,7 +3047,7 @@ function radarSVG(pc){const N=RAX.length,cx=160,cy=150,R=104,mx=Math.max(30,Math
  const lab=RAX.map((a,i)=>{const [x,y]=pt(i,R+24),an=Math.abs(x-cx)<8?'middle':x<cx?'end':'start';return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${an}" class="rl">${a}</text>`}).join('');
  /* Animation « génération » (SMIL, lancée par radarLoop toutes les minutes) : tout part du centre */
  const C0=`${cx},${cy}`,an=(attr,from,to)=>`<animate attributeName="${attr}" from="${from}" to="${to}" dur="1.3s" begin="indefinite" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1" fill="freeze"/>`;
- const dots=RAX.map((a,i)=>{const [x,y]=pt(i,R*pc[a]/mx);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pc[a]?5:3}" class="rd">${an('cx',cx,x.toFixed(1))}${an('cy',cy,y.toFixed(1))}</circle>${pc[a]?`<text x="${x.toFixed(1)}" y="${(y-9).toFixed(1)}" text-anchor="middle" class="rv"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.7;1" dur="1.6s" begin="indefinite" fill="freeze"/>${pc[a]}%</text>`:''}`}).join('');
+ const dots=RAX.map((a,i)=>{const [x,y]=pt(i,R*pc[a]/mx);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pc[a]?5:3}" class="rd">${an('cx',cx,x.toFixed(1))}${an('cy',cy,y.toFixed(1))}</circle>${pc[a]?['rvh','rv'].map(c=>`<text x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="middle" class="${c}"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.7;1" dur="1.6s" begin="indefinite" fill="freeze"/>${pc[a]}%</text>`).join(''):''}`}).join('');
  const sweep=`<g opacity="0"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R-6}" stroke="#FFC21A" stroke-width="3" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="1.3s" begin="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.3s" begin="indefinite" fill="freeze"/></g>`;
  return `<svg viewBox="-48 0 416 300" class="radar" role="img" aria-label="Répartition musculaire"><defs><linearGradient id="rgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A" stop-opacity=".75"/><stop offset="1" stop-color="#FF6A1A" stop-opacity=".55"/></linearGradient></defs>${g}<polygon points="${poly}" fill="url(#rgf)" stroke="#FF8A1A" stroke-width="2.5" stroke-linejoin="round">${an('points',RAX.map(()=>C0).join(' '),poly)}</polygon>${dots}${lab}${sweep}</svg>`}
 /* Toutes les minutes : recalcule l'équilibre musculaire et rejoue la génération (seulement sur l'Accueil, sans fenêtre ouverte) */
@@ -3051,7 +3058,7 @@ function radarRegen(){const box=$('#radarc'),sh=$('#sheet');if(!box||view.name!=
 setInterval(radarRegen,60000);
 function radarCard(){const R=curPer(),D=radarData(R),T=radarTips(D,R);
  return `<div class="sec card gold" id="radarc"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="eyebrow">Équilibre musculaire <span class="rgen">· analyse…</span></span><span class="mut" style="font-size:13px;font-weight:700">${esc(R.label)}</span></div>
- <div class="rwrap">${radarSVG(D.pc)}<div class="rtips"><div class="mut" style="font-size:13px;font-weight:700">${D.n} séance${D.n>1?'s':''} · ${D.tot} série${D.tot>1?'s':''} de travail</div>${T.map(x=>`<div class="rtip ${x.k}">${x.k==='warn'?'⚠️':x.k==='ok'?'✅':'ℹ️'} ${esc(x.t)}</div>`).join('')}</div></div></div>`}
+ <div class="rwrap"><div>${radarSVG(D.pc)}${D.tot?`<div class="rpcs">${RAX.slice().sort((a,b)=>D.pc[b]-D.pc[a]).map(a=>`<span class="rpc${D.pc[a]?' on':''}">${a}<b>${D.pc[a]} %</b></span>`).join('')}</div>`:''}</div><div class="rtips"><div class="mut" style="font-size:13px;font-weight:700">${D.n} séance${D.n>1?'s':''} · ${D.tot} série${D.tot>1?'s':''} de travail</div>${T.map(x=>`<div class="rtip ${x.k}">${x.k==='warn'?'⚠️':x.k==='ok'?'✅':'ℹ️'} ${esc(x.t)}</div>`).join('')}</div></div></div>`}
 /* ----- Onglet Badges ----- */
 function badgeTile(b){const n=b.next;return `<div class="bdg ${b.lvl<0?'lock':''}">${medal(b.lvl,b.glyph,62)}<div class="bdgt"><div class="bdgn">${esc(b.name)}</div><div class="bdgl" style="color:${b.lvl<0?'var(--mut)':LVC[b.lvl][1]}">${b.lvl<0?'À débloquer':LVL[b.lvl]}</div><div class="bdgv">${esc(b.valTxt)}</div>
  ${n?`<div class="bdgp"><i style="width:${n.pct}%;background:linear-gradient(90deg,${LVC[n.lvl][0]},${LVC[n.lvl][1]})"></i></div><div class="bdgx">${esc(n.txt)}</div>`:'<div class="bdgx" style="color:#9B2CFF;font-weight:800">Niveau maximum atteint 👑</div>'}</div></div>`}
@@ -3679,6 +3686,12 @@ function refreshPicker(){const l=$('#pklist');if(l)l.innerHTML=pickerItems();con
 
 /* ---------- Actions ---------- */
 const curDay=()=>{const p=S.programs.find(x=>x.id===view.pid);return p&&p.days.find(x=>x.id===view.did)};
+/* Séance lancée depuis la séance du programme qu'on modifie (chrono / repos en cours) : la séance est une copie,
+   on y reporte donc aussi l'exercice ajouté ou changé, sinon il n'apparaissait qu'à la prochaine séance */
+const liveOn=()=>!!(W&&W.programId&&W.programId===view.pid&&W.dayId===view.did);
+function liveAdd(L){if(!liveOn()||!L||!L.length)return false;L.forEach(x=>W.items.push(mkItem(x.exId,x)));saveW();return true}
+function liveSwap(old,src){if(!liveOn())return false;const w=W.items.filter(x=>x.exId===old&&!x.sets.some(s=>s.done))[0];if(!w)return false;
+ w.exId=src.exId;w.target={reps:src.reps,kg:src.kg,time:src.time,dist:src.dist};w.sets.forEach(s=>{s.kg=s.reps=s.time=s.dist=null;s.done=false});saveW();return true}
 let backStack=[];
 const A={
  tab:el=>{backStack=[];go(el.dataset.v)},
@@ -3734,7 +3747,7 @@ const A={
   d.focus=F;touchCfg();const y=scrollY;render();scrollTo(0,y)},
  cardio:el=>openSheet(cardioBody(el.dataset.m)),
  cardioAdd:el=>{const P=CARDIO_P.find(x=>x.k===el.dataset.v);if(!P)return;
-  if(el.dataset.m==='day'){const d=curDay();d.items.push(cardioItem(P));if(d.focus&&d.focus.length&&!d.focus.includes('Cardio'))d.focus.push('Cardio');touchCfg()}
+  if(el.dataset.m==='day'){const d=curDay(),x=cardioItem(P);d.items.push(x);if(d.focus&&d.focus.length&&!d.focus.includes('Cardio'))d.focus.push('Cardio');touchCfg();liveAdd([x])}
   else if(W){W.items.push(mkItem(P.ex,cardioItem(P)));saveW()}
   closeSheet();render();toast(P.n+' ajouté');if(el.dataset.m==='wk'){const e=$('#ex'+(W.items.length-1));e&&e.scrollIntoView({behavior:'smooth',block:'center'})}},
  cardioMore:el=>{closeSheet();setTimeout(()=>{openPicker(el.dataset.m);PK.g='Cardio';PK.mu='all';const c=$('#pkchips');if(c)c.innerHTML=grpChips(PK.g,PK.mu,'pkg',allEx());refreshPicker()},260)},
@@ -3776,10 +3789,10 @@ const A={
  libg:el=>{view.lg=el.dataset.g;view.lm=el.dataset.mu||'all';view.lim=60;const y=scrollY;render();scrollTo(0,y)},
  pkAdd:()=>{if(!PK.sel.length)return;
   if(PK.mode==='sx'){sxReplace(PK.sid,PK.replace,PK.sel[0]);closeSheet();return}
-  if(PK.mode==='day'&&PK.replace!=null){const d=curDay(),i=d&&d.items[PK.replace];if(i){const a=PK.sel[0],t=ex(a).t;i.exId=a;
+  if(PK.mode==='day'&&PK.replace!=null){const d=curDay(),i=d&&d.items[PK.replace];if(i){const a=PK.sel[0],t=ex(a).t,old=i.exId;i.exId=a;
     if(t==='time'){if(!i.time)i.time=30;i.reps=null}else if(t==='weight'||t==='bw'){if(!i.reps)i.reps=10;i.time=null}else if(t.startsWith('dist')&&!i.dist)i.dist=100;
-    if(t==='bw'||t==='time')i.kg=null;touchCfg();toast('Exercice changé : '+ex(a).n)}}
-  else if(PK.mode==='day'){const d=curDay();PK.sel.forEach(id=>{const e=ex(id);d.items.push(it(id,3,{reps:e.t==='weight'||e.t==='bw'?10:null,time:e.t==='time'?30:null,dist:e.t.startsWith('dist')?100:null,rest:e.t==='time'?60:90}))});touchCfg()}
+    if(t==='bw'||t==='time')i.kg=null;touchCfg();toast('Exercice changé : '+ex(a).n+(liveSwap(old,i)?' (aussi dans la séance en cours)':''))}}
+  else if(PK.mode==='day'){const d=curDay(),nw=[];PK.sel.forEach(id=>{const e=ex(id),x=it(id,3,{reps:e.t==='weight'||e.t==='bw'?10:null,time:e.t==='time'?30:null,dist:e.t.startsWith('dist')?100:null,rest:e.t==='time'?60:90});d.items.push(x);nw.push(x)});touchCfg();if(liveAdd(nw))toast(nw.length>1?nw.length+' exercices ajoutés, aussi dans la séance en cours':'Ajouté aussi à la séance en cours')}
   else if(PK.replace!=null){const i=W.items[PK.replace];i.exId=PK.sel[0];i.target={};i.sets.forEach(s=>{s.kg=s.reps=s.time=s.dist=null;s.done=false});saveW()}
   else{PK.sel.forEach(id=>W.items.push(mkItem(id)));saveW()}
   closeSheet();render();if(PK.mode==='wk'&&PK.replace==null){const el=$('#ex'+(W.items.length-1));el&&el.scrollIntoView({behavior:'smooth',block:'center'})}},
