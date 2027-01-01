@@ -4384,7 +4384,7 @@ function qrSVG(text){
  let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
  return `<svg viewBox="0 0 ${N+8} ${N+8}" shape-rendering="crispEdges" role="img" aria-label="QR code vers ${esc(text)}" style="display:block;width:100%;height:auto;background:#fff;border-radius:10px"><path fill="#000" d="${d}"/></svg>`;
 }
-const APP_V='V8.5',APP_BUILD='27/12/2026'; /* à mettre à jour à chaque mise en ligne */
+const APP_V='V8.6',APP_BUILD='01/01/2027'; /* à mettre à jour à chaque mise en ligne */
 /* Une note laissée vide se referme d'elle-même quand on quitte la case */
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||(t.dataset&&t.dataset.f)!=='wnote'||!W)return;const it=W.items[+t.dataset.k];if(it&&!t.value.trim()){setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.notew'))return;if(t.value.trim())return;it.note='';it.showNote=false;saveW();const w=t.closest('.notew');if(w)w.remove()},150)}});
 
@@ -5892,6 +5892,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
      <p style="color:var(--mut);font-size:13px">Pente à partir de laquelle l'appli te conseille chaque cran. Ajuste selon tes sensations.</p>
      <div class="cmap" id="cmap"></div>
      <div class="row"><button class="sbtn" onclick="resetCmap()">↺ Valeurs par défaut</button></div>
+     <h3 style="margin-top:8px">Changements de cran</h3>
+     <label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" id="cCalm" style="width:22px;height:22px;accent-color:var(--grn)" onchange="setCalm(this.checked)"> Changer de cran moins souvent</label>
+     <p style="color:var(--mut);font-size:13px">Pour une roulette à régler à la main : petites variations ignorées, et conseil tenu plus longtemps. Décoché : l'appli suit la pente de près (ancien mode).</p>
+     <div id="cTimes" style="display:flex;flex-direction:column;gap:6px"></div>
      <h3 style="margin-top:8px">Sauvegarde</h3>
      <div class="row"><button class="sbtn" onclick="exportAll()">💾 Exporter tout</button>
      <label class="sbtn">📂 Restaurer<input type="file" accept=".json,application/json" style="display:none" onchange="importAll(this)"></label></div>
@@ -6290,7 +6294,42 @@ function eAt(r,d){const P=r.pts;if(d<=0)return P[0][1];if(d>=r.dist)return P[P.l
  let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][0]<=d)lo=m;else hi=m}const a=P[lo],b=P[hi];return a[1]+(b[1]-a[1])*(d-a[0])/((b[0]-a[0])||1)}
 function gAt(r,d,w=100){const a=Math.max(0,Math.min(d,r.dist-w)),b=Math.min(r.dist,a+w);return b>a?(eAt(r,b)-eAt(r,a))/(b-a)*100:0}
 const gCol=g=>g<0?'#2fa8ff':g<4?'#2ee59d':g<7?'#ffc20a':g<10?'#ff6a13':'#ff4d6d';
-function consigne(r,d){
+/* Cran conseillé « calme » (roulette manuelle) : marge de pente avant de changer, bosses courtes ignorées,
+   passage irrégulier tenu au cran le plus dur, délai mini entre deux changements, annonce en secondes. */
+const CT_DEF={bosse:60,irreg:90,ecart:60},HYST=0.75,STEP=5;
+let cranCalm=ls.get('cranCalm',true),cranT=Object.assign({},CT_DEF,ls.get('cranT',{})),adv=null;
+function cranHyst(g,prev){const up=cranFor(g-HYST),dn=cranFor(g+HYST);return prev<up?up:prev>dn?dn:prev}
+function consigne(r,d){return cranCalm?consigneCalm(r,d):consigneReact(r,d)}
+function consigneCalm(r,d){
+ const t=sess?sess.el:0,v=(live.spd>5?live.spd:20)/3.6;
+ if(!adv||adv.rid!==r.id||t<adv.last)adv={rid:r.id,k:cranFor(gAt(r,d,150)),t:-1e9};
+ adv.last=t;
+ const fin=m=>cran===adv.k?{cls:'go',html:'✓ '+m,target:adv.k,now:adv.k}:{cls:'warn',html:`Passe au <b>cran ${adv.k}</b> maintenant`,target:adv.k,now:adv.k};
+ const H=30+Math.max(cranT.irreg,cranT.bosse),c=[];let p=adv.k;
+ for(let s=0;s<=H;s+=STEP){const x=d+v*s;if(x>=r.dist)break;p=cranHyst(gAt(r,x,150),p);c.push(p)}
+ if(!c.length)return fin(`Bon cran — garde le <b>cran ${adv.k}</b>`);
+ const wait=Math.max(0,cranT.ecart-(t-adv.t)),sec=w=>Math.max(5,Math.ceil(w/5)*5);
+ // passage irrégulier : plus de 2 changements de sens (monte, descend, remonte…) dans les prochaines secondes
+ // → cran le plus dur du passage. Une montée qui s'accentue d'un coup ne compte que pour un changement.
+ const nI=Math.floor(cranT.irreg/STEP)+1;
+ const irr=a=>{let ch=0,dir=0;const b=Math.min(c.length,a+nI);for(let i=a+1;i<b;i++){const s=c[i]>c[i-1]?1:c[i]<c[i-1]?-1:0;if(s&&s!==dir){ch++;dir=s}}return ch>2};
+ let hard=Math.max(adv.k,c[0]);for(let i=1;i<Math.min(c.length,nI);i++)if(c[i]>hard)hard=c[i];
+ if(irr(0)){
+  if(hard!==adv.k&&wait<=0){adv.k=hard;adv.t=t}
+  if(hard!==adv.k)return{cls:'warn',html:`Dans <b>${sec(wait)} s</b> : passage irrégulier → passe au <b>cran ${hard}</b>`,target:hard,now:adv.k};
+  return fin(`Passage irrégulier : garde le <b>cran ${adv.k}</b>`)}
+ // changement seulement si la nouvelle pente dure au moins « bosse » secondes
+ const nB=Math.max(1,Math.ceil(cranT.bosse/STEP));
+ for(let i=0;i<c.length;i++){if(c[i]===adv.k)continue;
+  const up=c[i]>adv.k,seg=c.slice(i,i+nB);
+  if(seg.length<nB||seg.some(x=>up?x<=adv.k:x>=adv.k))continue;
+  if(irr(i))break; // le changement tomberait dans un passage irrégulier : on garde le cran actuel
+  const k=seg.slice().sort((a,b)=>a-b)[seg.length>>1],when=Math.max(i*STEP,wait);
+  if(when<=0){adv.k=k;adv.t=t;break}
+  if(when<=30)return{cls:'warn',html:`Dans <b>${sec(when)} s</b> : pente <b>${fr(gAt(r,d+v*i*STEP,150),1)} %</b> → passe au <b>cran ${k}</b>`,target:k,now:adv.k};
+  break}
+ return fin(`Bon cran — garde le <b>cran ${adv.k}</b>`)}
+function consigneReact(r,d){
  const now=cranFor(gAt(r,d,150));
  for(let x=50;x<=500;x+=25){const gx=gAt(r,d+x,150),cx=cranFor(gx);if(cx!==now&&d+x<r.dist)return{cls:'warn',html:`Dans <b>${x} m</b> : pente <b>${fr(gx,1)} %</b> → passe au <b>cran ${cx}</b>`,target:cx,now}}
  return cran===now?{cls:'go',html:`✓ Bon cran — garde le <b>cran ${now}</b>`,target:now,now}:{cls:'warn',html:`Passe au <b>cran ${now}</b> maintenant`,target:now,now}}
@@ -6624,6 +6663,11 @@ function renderCmap(){$('cmap').innerHTML=cmap.map((t,i)=>`<label>Cran ${i+2}<in
 function setCmap(i,v){cmap[i]=+v;for(let k=1;k<cmap.length;k++)if(cmap[k]<cmap[k-1])cmap[k]=cmap[k-1];ls.set('cmap',cmap);renderCmap()}
 function resetCmap(){cmap=CMAP_DEF.slice();ls.set('cmap',cmap);renderCmap()}
 renderCmap();
+function renderCalm(){$('cCalm').checked=cranCalm;
+ $('cTimes').innerHTML=[['bosse','Ignorer les bosses de moins de'],['irreg','Irrégulier si + de 2 changements dans les'],['ecart','Temps mini entre 2 changements']].map(([k,l])=>`<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px${cranCalm?'':';opacity:.45'}">${l}<span style="display:flex;align-items:center;gap:6px"><input type="number" min="10" max="600" step="10" value="${cranT[k]}" ${cranCalm?'':'disabled'} style="width:80px;font:inherit;padding:6px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt)" onchange="setCT('${k}',this.value)"> s</span></label>`).join('')}
+function setCalm(on){cranCalm=on;ls.set('cranCalm',on);adv=null;renderCalm()}
+function setCT(k,v){cranT[k]=Math.max(10,Math.min(600,Math.round(+v)||CT_DEF[k]));ls.set('cranT',cranT);adv=null;renderCalm()}
+renderCalm();
 function drawLive(){
  const svg=$('liveSvg');if(!svg)return;const pts=sess?sess.pts.slice(-600):[];const W=600,H=220;
  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${H*f}" y2="${H*f}" stroke="var(--line)" stroke-width="1"/>`).join('');
